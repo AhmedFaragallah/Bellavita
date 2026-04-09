@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /dashboard.html
+Disallow: /account.html
+Disallow: /checkout.html
+
+Sitemap: https://bellavita-clinics.com/sitemap.xml

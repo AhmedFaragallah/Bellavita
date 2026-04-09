@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فريق الأطباء | Bella Vita Clinics </title>
+    <meta name="description" content="تعرفي على الدكتور وليد ونخبة من أمهر الأطباء الاستشاريين في عيادة بيلا فيتا بالمنصورة. خبرة طبية متميزة في التجميل، الليزر، وعلاج الأمراض الجلدية.">
+    <meta name="keywords" content="دكتور وليد, عيادة جلدية المنصورة, أفضل دكتور تجميل, ليزر المنصورة, بيلا فيتا, Dr Waleed Mansoura, Beauty Clinic, بوتوكس, فيلر, خيوط تجميلية, دكتور جلدية شاطر">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="فريق الأطباء | دكتور وليد-  منار شيحه - مي هشام- احسن دكاتره ليزر  - عيادة بيلا فيتا بالمنصورة">
+    <meta property="og:description" content="نخبة من أمهر وأشهر أطباء التجميل والجلدية في المنصورة تحت سقف واحد في بيلا فيتا.">
+    <meta property="og:image" content="https://bellavita-clinics.com/assets/logo.png">
+
+    <link rel="stylesheet" href="css/style.css?v=3.9">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .doctor-schedule {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: right;
+            max-height: 180px;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .doctor-schedule.expanded {
+            max-height: 600px;
+        }
+        .schedule-title {
+            color: var(--gold);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 8px;
+        }
+        .schedule-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .schedule-item:last-child { border-bottom: none; }
+        .schedule-day-time {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .schedule-day {
+            font-weight: 700;
+            color: #fff;
+            font-size: 0.85rem;
+        }
+        .schedule-time {
+            color: var(--gold);
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .schedule-branch {
+            font-size: 0.75rem;
+            color: #aaa;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .show-more-btn {
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 0.75rem;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-top: 10px;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .show-more-btn:hover { color: #fff; }
+        .doctor-bio-peek {
+            font-size: 0.85rem;
+            color: #ccc;
+            line-height: 1.6;
+            margin: 10px 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* --- New Premium Features --- */
+        
+        /* Glow Effect for Featured Doctors */
+        .doctor-card.featured-glow {
+            position: relative;
+            z-index: 1;
+        }
+        .doctor-card.featured-glow::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, var(--gold), #ffeb3b, var(--gold), #ffc107);
+            border-radius: 22px;
+            z-index: -1;
+            filter: blur(8px);
+            opacity: 0.6;
+            animation: glowCycle 3s linear infinite;
+        }
+        @keyframes glowCycle {
+            0% { filter: blur(8px); opacity: 0.4; }
+            50% { filter: blur(12px); opacity: 0.8; }
+            100% { filter: blur(8px); opacity: 0.4; }
+        }
+
+        /* Minimalist Filter Tray */
+        .filters-container {
+            background: transparent;
+            backdrop-filter: none;
+            border: none;
+            padding: 0;
+            margin-bottom: 40px;
+        }
+
+        .filter-row {
+            margin-bottom: 25px;
+        }
+
+        .filter-section-title {
+            color: rgba(212, 175, 55, 0.7);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .filter-tabs, .branch-tabs {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .filter-tabs::-webkit-scrollbar, .branch-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-tab, .branch-tab {
+            padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .filter-tab:hover, .branch-tab:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            color: #fff;
+        }
+
+        .filter-tab.active, .branch-tab.active {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold) !important;
+            border-color: var(--gold);
+            font-weight: 600;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Results Counter */
+        .results-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 0 5px;
+        }
+
+        .results-count-badge {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* Search Bar Refinement (Standardized) */
+        .search-wrapper {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-input-group {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 50px;
+            padding: 5px;
+            transition: all 0.4s ease;
+        }
+
+        .search-input-group:focus-within {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+            transform: scale(1.01);
+        }
+
+        #doctor-search-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #fff;
+            padding: 15px 55px 15px 25px;
+            font-size: 1.05rem;
+            outline: none;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input-group:focus-within .search-icon {
+            transform: translateY(-50%) scale(1.2);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Doctor Detail Modal */
+        .doctor-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 5000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.4s ease;
+        }
+        .doctor-modal-content {
+            background: #0a0a0a;
+            width: 100%;
+            max-width: 1000px;
+            max-height: 90vh;
+            border-radius: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 80px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.1);
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .doctor-modal-content::-webkit-scrollbar { display: none; }
+
+        .modal-hero {
+            height: 350px;
+            position: relative;
+            background-position: center 20%;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        .modal-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #0a0a0a 5%, rgba(10, 10, 10, 0.4) 50%, rgba(10, 10, 10, 0.1) 100%);
+        }
+        .modal-hero-content {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            left: 40px;
+            z-index: 2;
+        }
+        .modal-hero-name {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            color: #fff;
+            margin-bottom: 5px;
+            font-weight: 800;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.5);
+        }
+        .modal-hero-spec {
+            color: var(--gold);
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .modal-body-grid {
+            display: grid;
+            grid-template-columns: 1.8fr 1.2fr;
+            gap: 30px;
+            padding: 0 40px 40px;
+        }
+
+        .modal-info-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+        .modal-info-card:hover {
+            border-color: rgba(212, 175, 55, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .stat-item {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 15px;
+            border-radius: 18px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+        }
+        .stat-label {
+            display: block;
+            font-size: 0.75rem;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .schedule-planner {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .planner-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: 0.3s;
+        }
+        .planner-item:hover {
+            background: rgba(212, 175, 55, 0.05);
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+        .planner-day {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .planner-time {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: var(--font-en);
+            font-weight: 600;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .doctor-modal-content {
+                max-height: 100vh;
+                border-radius: 0;
+            }
+            .modal-hero { height: 280px; }
+            .modal-hero-content { bottom: 20px; right: 20px; left: 20px; }
+            .modal-body-grid {
+                grid-template-columns: 1fr;
+                padding: 0 20px 20px;
+                gap: 20px;
+            }
+            .stat-grid { grid-template-columns: 1fr; }
+            .close-modal {
+                background: rgba(0,0,0,0.5);
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                font-size: 1.5rem;
+            }
+        }
+        .close-modal {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        /* WhatsApp Button */
+        .quick-wa-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #25d366;
+            color: #fff;
+            padding: 10px;
+            border-radius: 50px;
+            margin-top: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+        .quick-wa-btn:hover { background: #128c7e; transform: scale(1.02); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Gold Spinner Loader -->
+    <div id="premium-loader">
+        <div class="loader-spinner"></div>
+    </div>
+    <header>
+        <nav class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Bella Vita Logo" onerror="this.src='assets/img/placeholder.png'">
+                </a>
+            </div>
+
+            <div class="nav-actions-mobile" style="display: none; align-items: center; gap: 15px; order: 2;">
+                <!-- Cart stays visible on mobile -->
+                <div class="nav-cart-item">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </div>
+                <button class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">خدماتنا</a></li>
+                <li><a href="doctors.html" class="active">الأطباء</a></li>
+                <li><a href="articles.html">المقالات</a></li>
+                <li><a href="offers.html">العروض</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a href="booking.html" class="btn-primary" style="padding: 8px 15px;">احجز موعداً</a></li>
+                <li id="auth-nav-item">
+                    <a href="login.html" style="font-size: 0.9rem; opacity: 0.8;"><i class="fas fa-user-circle"></i> دخول</a>
+                </li>
+                <!-- Desktop Cart -->
+                <li class="nav-cart-item desktop-only" style="display: flex; align-items: center; margin-right: 20px;">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="subpage-hero">
+            <div class="subpage-hero-content reveal">
+                <h1>نخبة من أمهر الأطباء</h1>
+                <p>فريقنا الطبي يضم أفضل الاستشاريين المتخصصين لضمان تقديم أرقى مستويات الرعاية والجمال.</p>
+            </div>
+            <div class="scroll-indicator" onclick="document.getElementById('doctors-section-start').scrollIntoView({behavior: 'smooth'})" style="cursor: pointer; z-index:100;">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+                <span class="scroll-text">تعرف على أطبائنا</span>
+            </div>
+        </section>
+
+        <section class="section" style="padding-bottom: 100px;">
+            <div id="doctors-section-start" class="section-header reveal" style="margin-bottom: 30px;">
+                <h2 style="text-align: center;">نخبة الخبراء في بيلا فيتا</h2>
+                <span class="header-line"></span>
+                <p style="text-align: center; color: var(--text-dim); margin-top: 15px;">نعتني بجمالك من خلال فريق طبي متخصص بخبرات عالمية</p>
+            </div>
+
+            <!-- Search Bar for Doctors -->
+            <div class="search-wrapper reveal">
+                <div class="search-input-group">
+                    <input type="text" id="doctor-search-input" placeholder="ابحث عن طبيب أو تخصص (مثلاً: ليزر)..." autocomplete="off">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div id="doctor-suggestions" class="search-suggestions-container"></div>
+            </div>
+
+            <!-- Minimalist Filter Tray -->
+            <div class="filters-container reveal">
+                <div class="results-info">
+                    <div id="results-label" style="color: #666; font-size: 0.85rem;">جاري عرض الأطباء...</div>
+                    <div id="results-count" class="results-count-badge">0 طبيب</div>
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-section-title">
+                        <i class="fas fa-stethoscope"></i> التخصصات
+                    </div>
+                    <div class="filter-tabs" id="specialty-filters">
+                        <!-- Dynamic -->
+                    </div>
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-section-title">
+                        <i class="fas fa-hospital"></i> الفروع
+                    </div>
+                    <div class="branch-tabs" id="branch-filters">
+                        <!-- Dynamic -->
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; margin-top: -10px; margin-bottom: 30px;">
+                    <button id="clear-filters-btn" onclick="clearAllFilters()" class="btn-secondary" style="display: none; border-radius: 50px; font-size: 0.75rem; padding: 5px 15px; background: transparent; border-color: rgba(255,255,255,0.1);">
+                        <i class="fas fa-times"></i> مسح التصفيات
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid" id="doctors-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 40px;">
+                <!-- Skeletons for Phase 2 -->
+                <div class="doctor-card reveal" style="background: rgba(255,255,255,0.02);">
+                    <div class="skeleton-loader skeleton-img" style="height: 350px;"></div>
+                    <div style="padding: 24px;">
+                        <div class="skeleton-loader skeleton-title"></div>
+                        <div class="skeleton-loader skeleton-text short"></div>
+                        <div class="skeleton-loader skeleton-text medium"></div>
+                    </div>
+                </div>
+                <div class="doctor-card reveal" style="background: rgba(255,255,255,0.02);">
+                    <div class="skeleton-loader skeleton-img" style="height: 350px;"></div>
+                    <div style="padding: 24px;">
+                        <div class="skeleton-loader skeleton-title"></div>
+                        <div class="skeleton-loader skeleton-text short"></div>
+                        <div class="skeleton-loader skeleton-text medium"></div>
+                    </div>
+                </div>
+                <div class="doctor-card reveal" style="background: rgba(255,255,255,0.02);">
+                    <div class="skeleton-loader skeleton-img" style="height: 350px;"></div>
+                    <div style="padding: 24px;">
+                        <div class="skeleton-loader skeleton-title"></div>
+                        <div class="skeleton-loader skeleton-text short"></div>
+                        <div class="skeleton-loader skeleton-text medium"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination Controls -->
+            <div id="pagination-controls" class="pagination-container reveal"></div>
+
+        </section>
+    </main>
+
+    <!-- Doctor Profile Modal -->
+    <div id="doctor-profile-modal" class="doctor-modal-overlay" onclick="if(event.target === this) closeModal()">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div id="doctor-modal-body" class="doctor-modal-content">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>عيادات بيلا فيتا</h4>
+                <p>عيادات بيلا فيتا للتجميل والجلدية - أرقى الخدمات الطبية بأعلى معايير الجودة والرفاهية لضمان أفضل النتائج لعملائنا .</p>
+                <div id="footer-socials" style="margin-top: 15px;">
+                    <!-- Social icons loaded dynamically -->
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home" style="width: 20px;"></i> الرئيسية</a></li>
+                    <li><a href="services.html"><i class="fas fa-magic" style="width: 20px;"></i> خدماتنا</a></li>
+                    <li><a href="doctors.html"><i class="fas fa-user-md" style="width: 20px;"></i> الأطباء</a></li>
+                    <li><a href="offers.html"><i class="fas fa-percentage" style="width: 20px;"></i> العروض</a></li>
+                    <li><a href="booking.html"><i class="fas fa-calendar-check" style="width: 20px;"></i> احجز موعداً</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>روابط قانونية</h4>
+                <ul id="footer-legal-links">
+                    <!-- Legal links loaded dynamically -->
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>معلومات التواصل</h4>
+                <ul id="footer-contact-list">
+                    <!-- Contact info loaded dynamically -->
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2026 عيادات بيلا فيتا</p>
+            <p style="opacity: 0.6; font-size: 0.8rem;">عيادات بيلا فيتا للتجميل والجلدية - المنصورة ، مصر</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js?v=3"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js?v=1.1"></script>
+    <script>
+        // Failsafe to remove premium loader
+        function hideLoader() {
+            const loader = document.getElementById('premium-loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 600);
+            }
+        }
+    </script>
+    <script>
+        let allDoctors = [];
+        let allBranches = [];
+        let allServices = [];
+        let branchesMap = {};
+        let searchInput, suggestionBox;
+        let currentBranch = 'all';
+        let currentSpecialty = 'all';
+        let siteWA = '+20100000000'; // Default fallback
+
+        // Pagination State
+        let currentPage = 1;
+        const itemsPerPage = 6;
+        let filteredDoctors = [];
+
+        async function init() {
+            await loadDoctors();
+            setupSearch();
+        }
+
+        async function loadDoctors() {
+            try {
+                // Apply Hero Background if exists
+                const settings = await api.get('/settings');
+                if (settings && settings.doctors_hero_bg) {
+                    const hero = document.querySelector('.subpage-hero');
+                    if (hero) {
+                        hero.style.background = `linear-gradient(to bottom, rgba(5, 5, 5, 0.7), rgba(5, 5, 5, 0.2), rgba(5, 5, 5, 0.9)), url('${settings.doctors_hero_bg}') center/cover fixed`;
+                    }
+                }
+
+                // Load Data
+                const [doctors, branches, services] = await Promise.all([
+                    api.get('/doctors'),
+                    api.get('/branches'),
+                    api.get('/services')
+                ]);
+
+                allDoctors = doctors || [];
+                allBranches = branches || [];
+                allServices = services || [];
+                allBranches.forEach(b => branchesMap[b.id] = b.name);
+                
+                const settingsData = await api.get('/settings') || {};
+                if (settingsData.whatsapp) siteWA = settingsData.whatsapp.replace(/\D/g,'');
+
+                renderBranchFilters();
+                renderFilters();
+                
+                // Render Footer
+                if (typeof renderFooter === 'function') renderFooter(settingsData);
+                
+                filteredDoctors = [...allDoctors];
+                renderDoctors();
+                hideLoader();
+                
+                // Deep Linking
+                checkDeepLink();
+            } catch (error) {
+                console.error("Error loading doctors or settings:", error);
+                const grid = document.getElementById('doctors-grid');
+                if (grid) grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: red; padding: 50px;">حدث خطأ أثناء تحميل الأطباء. يرجى المحاولة لاحقاً.</p>';
+            }
+        }
+
+        function setupSearch() {
+            searchInput = document.getElementById('doctor-search-input');
+            suggestionBox = document.getElementById('doctor-suggestions');
+
+            searchInput.addEventListener('input', (e) => {
+                const val = e.target.value.trim().toLowerCase();
+                if (!val) {
+                    suggestionBox.style.display = 'none';
+                    applyDualFilter(); 
+                    return;
+                }
+                
+                // Suggestions: Unique Names and Specialties
+                const names = allDoctors.filter(d => d.name.toLowerCase().includes(val)).map(d => ({ text: d.name, type: 'doctor' }));
+                const specialties = [...new Set(allDoctors.flatMap(d => d.specialty.split(/[&,،]/).map(s => s.trim())))]
+                    .filter(s => s.toLowerCase().includes(val))
+                    .map(s => ({ text: s, type: 'specialty' }));
+
+                const combined = [...names, ...specialties].slice(0, 5);
+                
+                if (combined.length > 0) {
+                    suggestionBox.innerHTML = combined.map(item => `
+                        <div class="suggestion-item" onclick="applySearch('${item.text}')">
+                            <i class="fas ${item.type === 'doctor' ? 'fa-user-md' : 'fa-hand-holding-medical'}"></i>
+                            <div class="suggestion-info">
+                                <span class="suggestion-name">${item.text}</span>
+                                <span class="suggestion-meta">${item.type === 'doctor' ? 'ملف طبيب' : 'تخصص طبي'}</span>
+                            </div>
+                        </div>
+                    `).join('');
+                    suggestionBox.style.display = 'block';
+                } else {
+                    suggestionBox.style.display = 'none';
+                }
+
+                // Filter Grid Live
+                filteredDoctors = allDoctors.filter(d => 
+                    d.name.toLowerCase().includes(val) || 
+                    d.specialty.toLowerCase().includes(val) ||
+                    (d.bio && d.bio.toLowerCase().includes(val))
+                );
+                currentPage = 1;
+                renderDoctors();
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!searchInput.contains(e.target) && !suggestionBox.contains(e.target)) {
+                    suggestionBox.style.display = 'none';
+                }
+            });
+        }
+
+        function applySearch(text) {
+            searchInput.value = text;
+            suggestionBox.style.display = 'none';
+            filteredDoctors = allDoctors.filter(d => 
+                d.name.toLowerCase().includes(text.toLowerCase()) || 
+                d.specialty.toLowerCase().includes(text.toLowerCase())
+            );
+            currentPage = 1;
+            renderDoctors();
+        }
+
+        function toggleSchedule(id) {
+            const el = document.getElementById(`schedule-${id}`);
+            const btn = el.nextElementSibling;
+            if (el.classList.contains('expanded')) {
+                el.classList.remove('expanded');
+                btn.innerText = 'عرض كافة المواعيد';
+            } else {
+                el.classList.add('expanded');
+                btn.innerText = 'إخفاء المواعيد';
+            }
+        }
+
+        function renderFilters() {
+            const specialties = ['all', ...new Set(allDoctors.map(d => d.specialty))];
+            const filterContainer = document.getElementById('specialty-filters');
+            if (!filterContainer) return;
+
+            filterContainer.innerHTML = specialties.map(s => `
+                <div class="filter-tab ${s === currentSpecialty ? 'active' : ''}" 
+                     data-specialty="${s}" 
+                     onclick="filterBySpecialty('${s}', this)">
+                    <i class="fas ${s === 'all' ? 'fa-th-large' : 'fa-stethoscope'}"></i>
+                    <span>${s === 'all' ? 'كل التخصصات' : s}</span>
+                </div>
+            `).join('');
+        }
+
+        function filterBySpecialty(specialty, el) {
+            currentSpecialty = specialty;
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            currentPage = 1; // Added for consistency with branch filter
+            applyDualFilter();
+        }
+
+        function renderBranchFilters() {
+            const container = document.getElementById('branch-filters');
+            if (!container) return;
+            container.innerHTML = `
+                <div class="branch-tab ${currentBranch === 'all' ? 'active' : ''}" data-branch="all" onclick="filterByBranch('all', this)">
+                    <i class="fas fa-layer-group"></i> كل الفروع
+                </div>
+            ` + allBranches.map(b => `
+                <div class="branch-tab ${currentBranch == b.id ? 'active' : ''}" data-branch="${b.id}" onclick="filterByBranch(${b.id}, this)">
+                    <i class="fas fa-clinic-medical"></i> ${b.name}
+                </div>
+            `).join('');
+        }
+
+        function filterByBranch(branchId, el) {
+            currentBranch = branchId;
+            document.querySelectorAll('.branch-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            currentPage = 1;
+            applyDualFilter();
+        }
+
+        function filterBySpecialty(specialty, el) {
+            currentSpecialty = specialty;
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            currentPage = 1;
+            applyDualFilter();
+        }
+
+        function applyDualFilter() {
+            let filtered = allDoctors;
+            
+            if (currentSpecialty !== 'all') {
+                filtered = filtered.filter(d => d.specialty === currentSpecialty);
+            }
+            
+            if (currentBranch !== 'all') {
+                filtered = filtered.filter(d => {
+                    try {
+                        const schedule = JSON.parse(d.availability || '[]');
+                        return schedule.some(s => s.branch_id == currentBranch);
+                    } catch(e) { return false; }
+                });
+            }
+            
+            // Search Input Filter
+            if (searchInput && searchInput.value.trim()) {
+                const val = searchInput.value.trim().toLowerCase();
+                filtered = filtered.filter(d => 
+                    d.name.toLowerCase().includes(val) || 
+                    d.specialty.toLowerCase().includes(val) ||
+                    (d.bio && d.bio.toLowerCase().includes(val))
+                );
+            }
+            
+            filteredDoctors = filtered;
+            currentPage = 1;
+            renderDoctors();
+        }
+
+        function clearAllFilters() {
+            currentSpecialty = 'all';
+            currentBranch = 'all';
+            if (searchInput) searchInput.value = '';
+            
+            document.querySelectorAll('.filter-tab').forEach(t => {
+                const isActive = t.getAttribute('data-specialty') === 'all';
+                t.classList.toggle('active', isActive);
+            });
+            document.querySelectorAll('.branch-tab').forEach(t => {
+                const isActive = t.getAttribute('data-branch') === 'all';
+                t.classList.toggle('active', isActive);
+            });
+            
+            applyDualFilter();
+            document.getElementById('doctors-section-start').scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+
+        function isDoctorLive(availabilityJson) {
+            try {
+                const schedule = JSON.parse(availabilityJson || '[]');
+                if (!schedule.length) return false;
+
+                const now = new Date();
+                const daysMap = { 0: 'الأحد', 1: 'الاثنين', 2: 'الثلاثاء', 3: 'الأربعاء', 4: 'الخميس', 5: 'الجمعة', 6: 'السبت' };
+                const currentDay = daysMap[now.getDay()];
+                const currentTime = now.getHours() * 60 + now.getMinutes();
+
+                return schedule.some(s => {
+                    if (s.day !== currentDay) return false;
+                    const [hFrom, mFrom] = s.from.split(':').map(Number);
+                    const [hTo, mTo] = s.to.split(':').map(Number);
+                    const timeFrom = hFrom * 60 + mFrom;
+                    const timeTo = hTo * 60 + mTo;
+                    return currentTime >= timeFrom && currentTime <= timeTo;
+                });
+            } catch (e) { return false; }
+        }
+
+        function renderDoctors() {
+            const grid = document.getElementById('doctors-grid');
+            const clearBtn = document.getElementById('clear-filters-btn');
+            const resultsCount = document.getElementById('results-count');
+            const resultsLabel = document.getElementById('results-label');
+
+            if (resultsCount) resultsCount.innerText = `${filteredDoctors.length} طبيب`;
+            if (resultsLabel) {
+                const specName = currentSpecialty === 'all' ? 'جميع التخصصات' : currentSpecialty;
+                const branchName = currentBranch === 'all' ? 'جميع الفروع' : (branchesMap[currentBranch] || 'الفرع المختار');
+                resultsLabel.innerText = `عرض أطباء: ${specName} في ${branchName}`;
+            }
+            
+            if (filteredDoctors.length === 0) {
+                renderEmptyState();
+                if (resultsCount) resultsCount.style.display = 'none';
+                if (clearBtn) clearBtn.style.display = 'flex';
+                document.getElementById('pagination-controls').innerHTML = '';
+                return;
+            }
+            if (resultsCount) resultsCount.style.display = 'block';
+
+            // Show clear button if any filter is active
+            if (clearBtn) {
+                const isFiltered = currentSpecialty !== 'all' || currentBranch !== 'all' || (searchInput && searchInput.value.trim());
+                clearBtn.style.display = isFiltered ? 'flex' : 'none';
+            }
+
+            // Pagination Slice
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const doctorsToRender = filteredDoctors.slice(start, end);
+
+            grid.innerHTML = doctorsToRender.map((d, idx) => {
+                const experience = d.experience_years > 0 ? `<div class="experience-badge">${d.experience_years}+ سنوات خبرة</div>` : '';
+                const featuredTag = d.is_featured ? `<div class="featured-doctor-tag"><i class="fas fa-star"></i> متميز</div>` : '';
+                const cardClass = d.is_featured ? 'featured-glow' : '';
+                const isLive = isDoctorLive(d.availability);
+                const liveBadge = isLive ? `<div class="live-badge"><div class="pulse-dot"></div> مباشر الآن</div>` : '';
+                
+                // Parse Availability JSON
+                let scheduleHtml = '';
+                let firstBranch = 'بيلا فيتا';
+                try {
+                    const schedule = JSON.parse(d.availability || '[]');
+                    if (schedule.length > 0) {
+                        if (schedule[0].branch_id) firstBranch = branchesMap[schedule[0].branch_id] || firstBranch;
+                        const moreThanThree = schedule.length > 3;
+                        scheduleHtml = `
+                            <div class="doctor-schedule" id="schedule-${d.id}">
+                                <div class="schedule-list">
+                                    ${schedule.map(s => `
+                                        <div class="schedule-item">
+                                            <div class="schedule-day-time">
+                                                <span class="schedule-day">${s.day}</span>
+                                                <span class="schedule-time">${s.from} - ${s.to}</span>
+                                            </div>
+                                            <div class="schedule-branch">
+                                                <i class="fas fa-map-marker-alt" style="font-size: 0.65rem;"></i>
+                                                ${branchesMap[s.branch_id] || 'بيلا فيتا'}
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            ${moreThanThree ? `<button class="show-more-btn" onclick="toggleSchedule(${d.id})">عرض كافة المواعيد</button>` : ''}
+                        `;
+                    }
+                } catch(e) { console.error("Error parsing doctor availability", e); }
+
+                return `
+                <div class="card glass-card doctor-card reveal ${cardClass}" style="transition-delay: ${idx * 0.1}s; display: flex; flex-direction: column;">
+                    ${experience}
+                    <div class="doctor-image-container" onclick="openDoctorProfile(${d.id})" style="cursor: pointer; height: 280px; overflow: hidden; position: relative;">
+                        ${featuredTag}
+                        ${liveBadge}
+                        <img src="${d.image_url || (d.gender === 'male' ? 'assets/img/doctor-male.png' : 'assets/img/doctor-female.png')}" alt="${d.name}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
+                        <div class="image-overlay" style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.8), transparent); display:flex; align-items:flex-end; padding:15px; opacity:0; transition:0.3s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0">
+                            <span style="color:#fff; font-size:0.8rem;"><i class="fas fa-id-badge"></i> عرض السيرة الذاتية والتفاصيل</span>
+                        </div>
+                    </div>
+                    <div class="card-content" style="text-align: center; padding: 25px; flex-grow: 1; display: flex; flex-direction: column;">
+                        <h3 style="margin-bottom: 5px; font-weight: 700;">${d.name}</h3>
+                        <p style="color: var(--gold); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 15px;">${d.specialty}</p>
+                        
+                        <p class="doctor-bio-peek" style="font-size: 0.85rem; color: #ccc; line-height: 1.6; margin-bottom: 25px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 2.8em;">
+                            ${d.bio || 'استشاري متميز في عيادات بيلا فيتا، يمتلك خبرة واسعة في مجاله الطبي ويسعى دائماً لتقديم أفضل الرعاية للمرضى.'}
+                        </p>
+                        
+                        <div style="margin-top: auto; display: flex; gap: 10px; align-items: center;">
+                            <button onclick="openDoctorProfile(${d.id})" class="btn-primary" style="flex-grow: 1; border-radius: 50px; padding: 12px; font-size:0.95rem; font-weight: 700; background: rgba(212,175,55,0.1); border-color: var(--gold);">
+                                <i class="fas fa-plus-circle" style="margin-left: 8px;"></i> عرض الملف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            renderPagination();
+
+            if (window.ScrollReveal) {
+                ScrollReveal().reveal('.reveal', {
+                    distance: '30px',
+                    duration: 800,
+                    interval: 100,
+                    easing: 'ease-out',
+                    cleanup: true
+                });
+            }
+        }
+
+        async function openDoctorProfile(id) {
+            const doctor = allDoctors.find(d => d.id === id);
+            if (!doctor) return;
+
+            const modalBody = document.getElementById('doctor-modal-body');
+            const schedule = JSON.parse(doctor.availability || '[]');
+            
+            const specializedIds = (doctor.specialized_services || '').split(',').map(s => s.trim()).filter(s => s);
+            const linkedServices = allServices.filter(s => specializedIds.includes(s.id.toString()));
+            const servicesHtml = linkedServices.length > 0 ? `
+                <div style="margin-top: 20px;">
+                    <h5 style="color: var(--gold); margin-bottom: 15px; font-size: 0.95rem;"><i class="fas fa-magic"></i> الخدمات المختصة:</h5>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        ${linkedServices.map(s => `<span class="service-tag">${s.title}</span>`).join('')}
+                    </div>
+                </div>
+            ` : '';
+
+            modalBody.innerHTML = `
+                <div class="modal-hero" style="background-image: url('${doctor.image_url || (doctor.gender === 'male' ? 'assets/img/doctor-male.png' : 'assets/img/doctor-female.png')}');">
+                    <div class="modal-hero-overlay"></div>
+                    <div class="modal-hero-content">
+                        ${isDoctorLive(doctor.availability) ? `<div class="live-badge" style="position: absolute; top: -160px; right: 0;"><div class="pulse-dot"></div> مباشر الآن</div>` : ''}
+                        <h2 class="modal-hero-name">د. ${doctor.name}</h2>
+                        <p class="modal-hero-spec">${doctor.specialty}</p>
+                    </div>
+                </div>
+                
+                <div class="modal-body-grid">
+                    <div class="modal-main-col">
+                        <div class="modal-info-card">
+                            <div class="card-header">
+                                <i class="fas fa-user-md"></i> السيرة الذاتية والخبرات
+                            </div>
+                            <p dir="auto" style="line-height: 1.8; color: #ccc; font-size: 1.05rem; margin-bottom: 25px;">
+                                ${doctor.bio || `د. ${doctor.name} هو استشاري متميز في عيادات بيلا فيتا، يمتلك خبرة واسعة في ${doctor.specialty} ويسعى دائماً لتقديم أرقى مستويات الرعاية الطبية باستخدام أحدث التقنيات العالمية لضمان أفضل النتائج لعملائنا.`}
+                            </p>
+                            
+                            <div class="stat-grid">
+                                ${doctor.experience_years && parseInt(doctor.experience_years) > 0 ? `
+                                <div class="stat-item">
+                                    <span class="stat-label">الخبرة المهنية</span>
+                                    <span class="stat-value">${doctor.experience_years}+ سنة</span>
+                                </div>
+                                ` : ''}
+                                <div class="stat-item">
+                                    <span class="stat-label">الشهادات المعتمدة</span>
+                                    <span class="stat-value">${doctor.certificates || 'البورد المتخصص'}</span>
+                                </div>
+                            </div>
+                            
+                            ${servicesHtml}
+                        </div>
+
+                        <div class="modal-info-card" style="margin-bottom: 0;">
+                            <div class="card-header">
+                                <i class="fas fa-share-alt"></i> تواصل مع الطبيب
+                            </div>
+                            <div class="modal-social-links" style="display: flex; gap: 12px; flex-wrap: wrap;">
+                                ${doctor.facebook ? `
+                                    <a href="${doctor.facebook}" target="_blank" class="modal-social-item" style="background: rgba(24, 119, 242, 0.1); color: #1877f2; border: 1px solid rgba(24, 119, 242, 0.2); padding: 10px 18px; border-radius: 12px; display: flex; align-items: center; gap: 8px; font-weight: 600;">
+                                        <i class="fab fa-facebook"></i> فيسبوك
+                                    </a>
+                                ` : ''}
+                                ${doctor.instagram ? `
+                                    <a href="${doctor.instagram}" target="_blank" class="modal-social-item" style="background: rgba(228, 64, 95, 0.1); color: #e4405f; border: 1px solid rgba(228, 64, 95, 0.2); padding: 10px 18px; border-radius: 12px; display: flex; align-items: center; gap: 8px; font-weight: 600;">
+                                        <i class="fab fa-instagram"></i> انستجرام
+                                    </a>
+                                ` : ''}
+                                ${doctor.linkedin ? `
+                                    <a href="${doctor.linkedin}" target="_blank" class="modal-social-item" style="background: rgba(0, 119, 181, 0.1); color: #0077b5; border: 1px solid rgba(0, 119, 181, 0.2); padding: 10px 18px; border-radius: 12px; display: flex; align-items: center; gap: 8px; font-weight: 600;">
+                                        <i class="fab fa-linkedin"></i> لينكد إن
+                                    </a>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-side-col">
+                        <div class="modal-info-card">
+                            <div class="card-header">
+                                <i class="fas fa-calendar-check"></i> جدول المواعيد
+                            </div>
+                            <div class="schedule-planner">
+                                ${schedule.length > 0 ? schedule.map(s => `
+                                    <div class="planner-item">
+                                        <div>
+                                            <span class="planner-day">${s.day}</span>
+                                            <div style="font-size: 0.75rem; color: #888; margin-top: 4px;">
+                                                <i class="fas fa-map-marker-alt" style="color: var(--gold); font-size: 0.7rem;"></i> ${branchesMap[s.branch_id] || 'بيلا فيتا'}
+                                            </div>
+                                        </div>
+                                        <span class="planner-time">${s.from} - ${s.to}</span>
+                                    </div>
+                                `).join('') : `
+                                    <div style="text-align: center; padding: 20px; background: rgba(255, 171, 0, 0.05); border-radius: 15px; color: #ffab00;">
+                                        اللحظة غير متواجد - يرجى المتابعة لاحقاً
+                                    </div>
+                                `}
+                            </div>
+                            
+                            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 30px;">
+                                <button onclick="bookViaWebsite(${doctor.id})" class="btn-primary" style="width: 100%; border-radius: 15px; font-weight: 700;">
+                                    <i class="fas fa-globe"></i> حجز عن طريق الموقع
+                                </button>
+                                <a href="https://wa.me/${siteWA}?text=${encodeURIComponent('مرحباً، أود حجز موعد مع د. ' + doctor.name)}" target="_blank" class="buy-now-btn" style="width: 100%; border-radius: 15px; background: #25D366; color: #fff; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);">
+                                    <i class="fab fa-whatsapp"></i> حجز عبر الواتساب
+                                </a>
+                                <button onclick="copyDoctorLink(${doctor.id})" style="width: 100%; background: transparent; border: 1px solid #333; color: #aaa; padding: 12px; border-radius: 15px; cursor: pointer; transition: 0.3s; font-weight: 600; font-size: 0.9rem;" onmouseover="this.style.borderColor='var(--gold)'; this.style.color='var(--gold)';" onmouseout="this.style.borderColor='#333'; this.style.color='#aaa';">
+                                    <i class="fas fa-share-alt"></i> نسخ رابط الطبيب
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('doctor-profile-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('doctor-profile-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function bookViaWebsite(id) {
+            const userStr = localStorage.getItem('user');
+            if (!userStr || userStr === 'undefined') {
+                window.location.href = 'login.html?redirect=booking.html?doctor=' + id;
+                return;
+            }
+            window.location.href = 'booking.html?doctor=' + id;
+        }
+
+        function renderPagination() {
+            const container = document.getElementById('pagination-controls');
+            const totalPages = Math.ceil(filteredDoctors.length / itemsPerPage);
+            
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            let html = `
+                <button class="pagination-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})">
+                    <i class="fas fa-chevron-right"></i> السابق
+                </button>
+            `;
+            
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    html += `
+                        <button class="pagination-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">
+                            ${i}
+                        </button>
+                    `;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    html += `<span class="pagination-dots">...</span>`;
+                }
+            }
+            
+            html += `
+                <button class="pagination-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})">
+                    التالي <i class="fas fa-chevron-left"></i>
+                </button>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            renderDoctors();
+            document.getElementById('doctors-section-start').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderEmptyState() {
+            const grid = document.getElementById('doctors-grid');
+            grid.innerHTML = `
+                <div style="grid-column: 1/-1; text-align: center; padding: 80px 20px; background: rgba(255,255,255,0.02); border-radius: 30px; border: 1px dashed rgba(212, 175, 55, 0.2);">
+                    <div style="font-size: 4rem; color: rgba(212, 175, 55, 0.1); margin-bottom: 25px;">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 style="color: #fff; margin-bottom: 10px; font-size: 1.5rem;">عذراً، لم نجد نتائج!</h3>
+                    <p style="color: #888; margin-bottom: 30px; max-width: 400px; margin-left: auto; margin-right: auto;">
+                        لم نجد أي دكتور يطابق خيارات البحث الخاصة بك. حاول تغيير التخصص أو البحث بكلمات أخرى.
+                    </p>
+                    <button onclick="clearAllFilters()" class="btn-primary" style="padding: 12px 30px; border-radius: 50px;">
+                        <i class="fas fa-undo"></i> عرض جميع الأطباء
+                    </button>
+                </div>
+            `;
+        }
+
+        function checkDeepLink() {
+            const params = new URLSearchParams(window.location.search);
+            const doctorId = params.get('doctor');
+            if (doctorId) {
+                setTimeout(() => openDoctorProfile(parseInt(doctorId)), 500);
+            }
+        }
+
+        function copyDoctorLink(id) {
+            const url = window.location.origin + window.location.pathname + '?doctor=' + id;
+            navigator.clipboard.writeText(url).then(() => {
+                showToast('تم نسخ الرابط بنجاح!', 'fa-check');
+                
+                // Visual feedback on the button itself too
+                const btn = event.currentTarget;
+                const originalContent = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> تم نسخ الرابط';
+                btn.style.background = 'rgba(37, 211, 102, 0.2)';
+                btn.style.borderColor = '#25D366';
+                btn.style.color = '#25D366';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.style.background = '';
+                    btn.style.borderColor = '';
+                    btn.style.color = '';
+                }, 2000);
+            });
+        }
+
+        function showToast(message, icon = 'fa-info-circle') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fas ${icon}"></i> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('fade-out');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        init();
+    </script>
+</body>
+</html>
+

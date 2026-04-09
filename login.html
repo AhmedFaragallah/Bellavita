@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | Bella Vita Clinics</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <link rel="stylesheet" href="css/style.css?v=3.9">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('assets/login-bg.png');
+            background-size: cover;
+            background-position: center right;
+            position: relative;
+            overflow-y: auto;
+            padding: 100px 20px 60px;
+        }
+
+        .login-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 480px;
+            padding: 50px 40px;
+            margin-top: 0; /* Removed extra margin to bring it up slightly */
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(212, 175, 55, 0.05);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+
+        .login-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .auth-header h1 {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-family: var(--font-ar);
+        }
+
+        .auth-header p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        .login-tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50px;
+            padding: 5px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            color: #888;
+            font-size: 1rem;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+        }
+
+        .tab.active {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-right: 5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            top: 50%;
+            right: 18px;
+            transform: translateY(-50%);
+            color: var(--gold);
+            opacity: 0.6;
+            font-size: 1rem;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 15px 50px 15px 45px; /* Increased left padding for eye icon */
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            left: 18px !important;
+            right: auto !important;
+            transform: translateY(-50%);
+            color: var(--gold);
+            opacity: 0.6;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 10;
+            font-size: 0.9rem;
+            pointer-events: all;
+        }
+
+        .toggle-password:hover {
+            opacity: 1;
+            color: var(--gold-bright);
+        }
+
+        .input-wrapper input:focus {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        .input-wrapper input::placeholder {
+            color: #555;
+        }
+
+        #auth-btn {
+            height: 55px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 10px;
+            border-radius: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Gender Selection Premium UI */
+        .gender-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .gender-option {
+            flex: 1;
+            position: relative;
+        }
+
+        .gender-option input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .gender-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #ccc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .gender-option input:checked + .gender-label {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        .gender-label i {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        #error-msg {
+            min-height: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Gold Spinner Loader -->
+    <div id="premium-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Background Orbs -->
+    <div class="gold-orb" style="top: -100px; left: -100px;"></div>
+    <div class="gold-orb" style="bottom: -150px; right: -100px; animation-delay: -5s;"></div>
+
+    <header>
+        <nav class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Bella Vita Logo" id="site-logo" onerror="this.src='https://via.placeholder.com/150x50?text=Bella+Vita'">
+                </a>
+            </div>
+
+            <div class="nav-actions-mobile" style="display: none; align-items: center; gap: 15px; order: 2;">
+                <!-- Cart stays visible on mobile -->
+                <div class="nav-cart-item">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </div>
+                <button class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">خدماتنا</a></li>
+                <li><a href="doctors.html">الأطباء</a></li>
+                <li><a href="articles.html">المقالات</a></li>
+                <li><a href="offers.html">العروض</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a href="booking.html" class="btn-primary" style="padding: 8px 15px;">احجز موعداً</a></li>
+                <li id="auth-nav-item">
+                    <a href="login.html" style="font-size: 0.9rem; opacity: 0.8;"><i class="fas fa-user-circle"></i> دخول</a>
+                </li>
+                <!-- Desktop Cart -->
+                <li class="nav-cart-item desktop-only" style="display: flex; align-items: center; margin-right: 15px;">
+                    <a href="checkout.html" style="position: relative; font-size: 1.2rem; color: var(--gold); padding: 5px;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count-badge" style="position: absolute; top: -5px; right: -8px; background: #e74c3c; color: white; border-radius: 50%; width: 18px; height: 18px; display: none; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: bold;">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="login-page">
+        <div class="login-card reveal">
+            <div class="auth-header" style="text-align: center; margin-bottom: 40px;">
+                <h1 id="auth-title" style="padding-top: 10px;">مرحباً بك مجدداً</h1>
+                <p id="auth-subtitle">سجل دخولك لمتابعة رحلة الجمال في بيلا فيتا</p>
+            </div>
+
+            <div class="login-tabs">
+                <div class="tab active" id="login-tab" onclick="switchTab('login')">تسجيل الدخول</div>
+                <div class="tab" id="register-tab" onclick="switchTab('register')">حساب جديد</div>
+            </div>
+
+            <form id="auth-form" enctype="multipart/form-data" novalidate>
+                <!-- Registration Specific Fields -->
+                <div id="register-fields" style="display: none;">
+                    <div class="form-group" style="text-align: center; margin-bottom: 35px;">
+                        <div class="avatar-upload" style="position: relative; width: 110px; height: 110px; margin: 0 auto;">
+                            <!-- Premium Illustrative Avatar (Miniavs style - very clean and high-end) -->
+                            <div id="avatar-preview-cont" class="avatar-preview-wrapper" style="width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 3px solid var(--gold); background: #1a1a1a; box-shadow: 0 10px 20px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-user-circle" style="font-size: 4rem; color: var(--gold); opacity: 0.8;"></i>
+                            </div>
+                            <label for="avatar" style="position: absolute; bottom: 5px; right: 5px; background: var(--gold); color: #000; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.4); border: 2px solid #1a1a1a;">
+                                <i class="fas fa-camera" style="font-size: 0.9rem;"></i>
+                            </label>
+                            <input type="file" id="avatar" name="avatar" style="display: none;" accept="image/*" onchange="previewImage(this)">
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 12px; font-weight: 500;">صورة الحساب الشخصية</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>الاسم بالكامل</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user-circle"></i>
+                            <input type="text" id="name" name="name" placeholder="أدخل اسمك بالكامل">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>الجنس</label>
+                        <div class="gender-options">
+                            <div class="gender-option">
+                                <input type="radio" name="gender" value="male" id="male" checked onclick="updateDefaultAvatar('male')">
+                                <label for="male" class="gender-label">
+                                    <i class="fas fa-mars"></i>
+                                    <span>ذكر</span>
+                                </label>
+                            </div>
+                            <div class="gender-option">
+                                <input type="radio" name="gender" value="female" id="female" onclick="updateDefaultAvatar('female')">
+                                <label for="female" class="gender-label">
+                                    <i class="fas fa-venus"></i>
+                                    <span>أنثى</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>رقم الهاتف (11 رقم)</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" maxlength="11">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label id="email-label">البريد الإلكتروني</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" required placeholder="البريد الإلكتروني أو رقم الهاتف">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>كلمة المرور (يجب أن تحتوي على رموز وأرقام)</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" required placeholder="********">
+                        <i class="fas fa-eye toggle-password" onclick="togglePasswordVisibility()"></i>
+                    </div>
+                </div>
+
+                <div id="login-options" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 0 5px;">
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; color: #aaa; font-size: 0.9rem;">
+                        <input type="checkbox" id="remember-me" style="width: 18px; height: 18px; accent-color: var(--gold); cursor: pointer;">
+                        <span>تذكرني</span>
+                    </label>
+                    <a href="forgot-password.html" style="color: var(--gold); font-size: 0.85rem; text-decoration: none; opacity: 0.8; transition: 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">نسيت كلمة المرور؟</a>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; border: none; height: 55px; font-size: 1.1rem; margin-top: 10px;" id="auth-btn">دخول آمن</button>
+            </form>
+            <p id="error-msg" style="color: #ff6b6b; margin-top: 25px; text-align: center; font-weight: 500; min-height: 24px;"></p>
+        </div>
+    </div>
+
+    <script src="js/api.js?v=3"></script>
+    <script src="js/cart.js?v=3"></script>
+    <script src="js/app.js?v=3"></script>
+    <script>
+        // Failsafe to remove premium loader if JS fails to load
+        setTimeout(() => {
+            const loader = document.getElementById('premium-loader');
+            if (loader && loader.style.display !== 'none') {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 600);
+            }
+        }, 4000); 
+    </script>
+    <script>
+        let mode = 'login'; // login or register
+        
+        // Immediate Redirect if already logged in
+        (function() {
+            if (api.isAdmin()) {
+                window.location.href = 'admin.html';
+            } else if (api.isDoctor()) {
+                window.location.href = 'doctor-dashboard.html';
+            }
+        })();
+
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const cont = document.getElementById('avatar-preview-cont');
+                    cont.innerHTML = `<img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover;">`;
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function updateDefaultAvatar(gender) {
+            const cont = document.getElementById('avatar-preview-cont');
+            const fileInput = document.getElementById('avatar');
+            // If no custom file uploaded, keep using the premium neutral icon
+            if (!fileInput.files.length) {
+                cont.innerHTML = `<i class="fas fa-user-circle" style="font-size: 4rem; color: var(--gold); opacity: 0.8;"></i>`;
+            }
+        }
+
+        function switchTab(newMode) {
+            mode = newMode;
+            document.getElementById('login-tab').classList.toggle('active', mode === 'login');
+            document.getElementById('register-tab').classList.toggle('active', mode === 'register');
+            document.getElementById('register-fields').style.display = mode === 'register' ? 'block' : 'none';
+            document.getElementById('login-options').style.display = mode === 'login' ? 'flex' : 'none';
+            
+            const authTitle = document.getElementById('auth-title');
+            const authSubtitle = document.getElementById('auth-subtitle');
+            const authBtn = document.getElementById('auth-btn');
+            const emailLabel = document.getElementById('email-label');
+
+            if (mode === 'login') {
+                authTitle.innerText = "مرحباً بك مجدداً";
+                authSubtitle.innerText = "سجل دخولك لمتابعة رحلة الجمال في بيلا فيتا";
+                authBtn.innerText = "دخول آمن";
+                emailLabel.innerText = "البريد الإلكتروني";
+            } else {
+                authTitle.innerText = "انضم لعالم بيلا فيتا";
+                authSubtitle.innerText = "أنشئ حسابك الآن لتستمتع بعروضنا الحصرية";
+                authBtn.innerText = "إنشاء حساب";
+                emailLabel.innerText = "البريد الإلكتروني";
+            }
+        }
+
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.querySelector('.toggle-password');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        function validateForm(formData) {
+            const email = formData.get('email');
+            const password = formData.get('password');
+            const phone = formData.get('phone');
+            const name = formData.get('name');
+
+            // Email or Phone check (Relaxed during login)
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const phoneRegex = /^01[0125][0-9]{8}$/;
+            
+            if (mode === 'register') {
+                if (!emailRegex.test(email)) return "يرجى إدخال بريد إلكتروني صحيح";
+            } else {
+                // Login mode: allow email or phone
+                if (!email) return "يرجى إدخال البريد الإلكتروني أو رقم الهاتف";
+                if (!emailRegex.test(email) && !phoneRegex.test(email)) {
+                    // We allow the server to decide if it's a valid login ID
+                }
+            }
+
+            if (mode === 'register') {
+                if (!name || name.length < 3) return "يرجى إدخال الاسم بالكامل (3 أحرف على الأقل)";
+                
+                // Phone check (Egyptian format example: 11 digits starting with 01)
+                const phoneRegex = /^01[0125][0-9]{8}$/;
+                if (!phoneRegex.test(phone)) return "رقم الهاتف يجب أن يكون 11 رقماً ويبدأ بـ 01";
+
+                // Strong Password check
+                // Min 8 chars, at least one letter, one number and one special char
+                const passRegex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
+                if (!passRegex.test(password)) return "كلمة المرور ضعيفة! يجب أن تكون 8 أحرف على الأقل، وتحتوي على أرقام ورموز مثل (@$!%*#?&)";
+            }
+
+            return null;
+        }
+
+        document.getElementById('auth-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errorMsg = document.getElementById('error-msg');
+            errorMsg.innerText = '';
+            
+            const formData = new FormData(e.target);
+            
+            // Client-side Validation
+            const validationError = validateForm(formData);
+            if (validationError) {
+                errorMsg.innerText = validationError;
+                return;
+            }
+
+            if (mode === 'login') {
+                const data = Object.fromEntries(formData.entries());
+                const rememberMe = document.getElementById('remember-me').checked;
+                
+                try {
+                    const res = await api.post('/login', data);
+                    if (res.success) {
+                        api.setUser(res.user, rememberMe);
+                        
+                        if (rememberMe) {
+                            const credsToSave = {
+                                email: data.email,
+                                password: data.password
+                            };
+                            localStorage.setItem('saved_creds', JSON.stringify(credsToSave));
+                            console.log('Credentials saved safely');
+                        } else {
+                            localStorage.removeItem('saved_creds');
+                            console.log('Credentials cleared');
+                        }
+                        
+                        const returnUrl = api.getReturnUrl();
+                        if (returnUrl) {
+                            window.location.href = returnUrl;
+                        } else {
+                            if (res.user.isAdmin) {
+                                window.location.href = 'admin.html';
+                            } else if (res.user.isDoctor) {
+                                window.location.href = 'doctor-dashboard.html';
+                            } else {
+                                window.location.href = 'account.html';
+                            }
+                        }
+                    } else {
+                        errorMsg.innerText = res.error || 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+                    }
+                } catch (err) {
+                    errorMsg.innerText = 'حدث خطأ أثناء الاتصال بالخادم';
+                }
+            } else {
+                // Registration with File Upload
+                try {
+                    const response = await fetch('/api/register', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const res = await response.json();
+                    
+                    if (res.success) {
+                        alert('تم إنشاء الحساب بنجاح، يمكنك الدخول الآن');
+                        switchTab('login');
+                    } else {
+                        errorMsg.innerText = res.error || 'فشل التسجيل، قد يكون البريد أو الهاتف مسجل مسبقاً';
+                    }
+                } catch (err) {
+                    errorMsg.innerText = 'حدث خطأ غير متوقع أثناء التسجيل';
+                }
+            }
+        });
+
+        window.onload = () => {
+            console.log('Checking for saved credentials...');
+            const saved = localStorage.getItem('saved_creds');
+            if (saved) {
+                try {
+                    const creds = JSON.parse(saved);
+                    if (creds.email) document.getElementById('email').value = creds.email;
+                    if (creds.password) document.getElementById('password').value = creds.password;
+                    document.getElementById('remember-me').checked = true;
+                    console.log('Credentials loaded successfully');
+                } catch (e) {
+                    console.error('Error loading saved credentials:', e);
+                }
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialMode = urlParams.get('mode');
+            if (initialMode === 'register') {
+                switchTab('register');
+            }
+
+            // Load settings for dynamic footer
+            api.get('/settings').then(async settings => {
+                if (settings && typeof renderFooter === 'function') {
+                    await renderFooter(settings);
+                }
+            });
+        };
+    </script>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 style="margin-bottom: 15px;">عيادات بيلا فيتا</h4>
+                <p>عيادات بيلا فيتا للتجميل والجلدية - أرقى الخدمات الطبية بأعلى معايير الجودة والرفاهية لضمان أفضل النتائج لعملائنا .</p>
+                <div id="footer-socials" style="margin-top: 15px;">
+                    <!-- Social icons loaded dynamically -->
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home" style="width: 20px;"></i> الرئيسية</a></li>
+                    <li><a href="services.html"><i class="fas fa-magic" style="width: 20px;"></i> خدماتنا</a></li>
+                    <li><a href="doctors.html"><i class="fas fa-user-md" style="width: 20px;"></i> الأطباء</a></li>
+                    <li><a href="offers.html"><i class="fas fa-percentage" style="width: 20px;"></i> العروض</a></li>
+                    <li><a href="booking.html"><i class="fas fa-calendar-check" style="width: 20px;"></i> احجز موعداً</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>روابط قانونية</h4>
+                <ul id="footer-legal-links">
+                    <!-- Legal links loaded dynamically -->
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>معلومات التواصل</h4>
+                <ul id="footer-contact-list">
+                    <!-- Contact info loaded dynamically -->
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2026 عيادات بيلا فيتا</p>
+            <p style="opacity: 0.6; font-size: 0.8rem;">عيادات بيلا فيتا للتجميل والجلدية - المنصورة ، مصر</p>
+        </div>
+    </footer>
+</body>
+</html>

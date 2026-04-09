@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دخول غير مصرح به | Bella Vita</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;700&family=Inter:wght@400;500;700;800&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-deep: #050508;
+            --gold: #D4AF37;
+            --gold-bright: #FFD700;
+            --red-warning: #ff3b30;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --premium-transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-deep);
+            color: #fff;
+            font-family: 'Outfit', 'Inter', 'El Messiri', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        /* Abstract Premium Background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(255, 59, 48, 0.05), transparent 30%),
+                radial-gradient(circle at 90% 90%, rgba(212, 175, 55, 0.03), transparent 30%);
+            z-index: -1;
+        }
+
+        .denied-container {
+            max-width: 600px;
+            width: 92%;
+            text-align: center;
+            padding: 60px 40px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+            animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+            margin: auto;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .warning-image {
+            width: 250px;
+            height: 250px;
+            max-width: 100%;
+            margin: 0 auto 35px;
+            border-radius: 30px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 59, 48, 0.2);
+            box-shadow: 0 20px 40px rgba(255, 59, 48, 0.1);
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 20px 40px rgba(255, 59, 48, 0.1); border-color: rgba(255, 59, 48, 0.2); }
+            50% { box-shadow: 0 25px 60px rgba(255, 59, 48, 0.2); border-color: rgba(255, 59, 48, 0.4); }
+        }
+
+        h1 {
+            font-family: 'El Messiri', sans-serif;
+            font-size: 2.2rem;
+            margin: 0 0 15px;
+            color: #fff;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .warning-text {
+            color: var(--red-warning);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn-premium {
+            padding: 15px 30px;
+            border-radius: 18px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--premium-transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 1px solid transparent;
+            width: auto;
+        }
+
+        .btn-home {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-home:hover {
+            background: var(--gold-bright);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 59, 48, 0.05);
+            color: var(--red-warning);
+            border-color: rgba(255, 59, 48, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .denied-container { padding: 40px 20px; width: 92%; }
+            h1 { font-size: 1.8rem; }
+            .warning-image { width: 180px; height: 180px; margin-bottom: 30px; }
+            .actions { flex-direction: column; width: 100%; }
+            .btn-premium { width: 100%; padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="denied-container">
+        <img src="assets/access-denied.png" alt="Unauthorized Access" class="warning-image">
+        
+        <div class="warning-text">
+            <i class="fas fa-shield-alt"></i>
+            <span>تنبيه أمني | Security Alert</span>
+        </div>
+        
+        <h1>دخول غير مصرح به</h1>
+        <p>عذراً، يبدو أنك تحاول الدخول إلى منطقة تتطلب صلاحيات خاصة غير متوفرة في حسابك الحالي.</p>
+        
+        <div class="actions">
+            <a href="index.html" class="btn-premium btn-home">
+                <i class="fas fa-home"></i>
+                <span>العودة للرئيسية</span>
+            </a>
+            <a href="#" onclick="logout()" class="btn-premium btn-logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>تسجيل الخروج</span>
+            </a>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        function logout() {
+            api.logout();
+        }
+
+        // Add a subtle parallax effect only on desktop
+        if (window.innerWidth > 1024) {
+            document.addEventListener('mousemove', (e) => {
+                const container = document.querySelector('.denied-container');
+                const x = (window.innerWidth / 2 - e.pageX) / 50;
+                const y = (window.innerHeight / 2 - e.pageY) / 50;
+                container.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+            });
+        }
+    </script>
+</body>
+</html>

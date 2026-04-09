@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | Bella Vita Clinics</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <link rel="stylesheet" href="css/style.css?v=3.9">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .dashboard-container { padding-top: 120px; min-height: 80vh; }
+        .welcome-card {
+            background: var(--secondary-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--gold);
+            margin-bottom: 30px;
+        }
+        .booking-item {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .status-pending { background: #555; color: #fff; }
+        .status-confirmed { background: var(--gold); color: #000; }
+    </style>
+</head>
+<body>
+    <!-- Gold Spinner Loader -->
+    <div id="premium-loader">
+        <div class="loader-spinner"></div>
+    </div>
+    <header>
+        <nav class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Bella Vita Logo" onerror="this.src='https://via.placeholder.com/150x50?text=Bella+Vita'">
+                </a>
+            </div>
+
+            <div class="nav-actions-mobile" style="display: none; align-items: center; gap: 15px; order: 2;">
+                <!-- Cart stays visible on mobile -->
+                <div class="nav-cart-item">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </div>
+                <!-- Simple logout for dashboard mobile if needed, or just follow index style -->
+                <button class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="booking.html" class="btn-primary" style="padding: 8px 20px;">حجز جديد</a></li>
+                <li><a href="#" onclick="logout()">خروج</a></li>
+                <li class="nav-cart-item desktop-only" style="display: flex; align-items: center; margin-right: 20px;">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </li>
+</ul>
+        </nav>
+    </header>
+
+    <div class="dashboard-container section">
+        <div class="welcome-card">
+            <h2 id="welcome-text">مرحبا بك</h2>
+            <p>يمكنك هنا متابعة حجوزاتك وإدارتها</p>
+        </div>
+
+        <h3>حجوزاتي</h3>
+        <div id="bookings-list" style="margin-top: 20px;">
+            <p style="color: var(--text-dim);">جاري تحميل الحجوزات...</p>
+        </div>
+    </div>
+
+    <script src="js/api.js?v=3"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js?v=1.1"></script>
+    <script>
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (!user) window.location.href = 'login.html';
+
+        document.getElementById('welcome-text').innerText = `مرحباً، ${user.name}`;
+
+        async function loadBookings() {
+            const bookings = await api.get(`/user/bookings/${user.id}`);
+            const list = document.getElementById('bookings-list');
+            if (!bookings || bookings.length === 0) {
+                list.innerHTML = '<p>ليس لديك أي حجوزات حالية.</p>';
+                return;
+            }
+            list.innerHTML = bookings.map(b => `
+                <div class="booking-item">
+                    <div>
+                        <h4>${b.service_name}</h4>
+                        <p style="color: var(--text-dim); font-size: 0.9rem;">
+                            <i class="fas fa-calendar-alt"></i> ${b.booking_date} | 
+                            <i class="fas fa-clock"></i> ${b.booking_time}
+                        </p>
+                        <p style="color: var(--gold); font-size: 0.9rem;">
+                            <i class="fas fa-user-md"></i> د. ${b.doctor_name}
+                        </p>
+                    </div>
+                    <span class="status-badge status-${b.status}">${b.status === 'pending' ? 'بانتظار التأكيد' : 'مؤكد'}</span>
+                </div>
+            `).join('');
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+
+        loadBookings();
+    </script>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>عيادات بيلا فيتا</h4>
+                <p>عيادات بيلا فيتا للتجميل والجلدية - أرقى الخدمات الطبية بأعلى معايير الجودة والرفاهية لضمان أفضل النتائج لعملائنا .</p>
+                <div id="footer-socials" style="margin-top: 15px;">
+                    <!-- Social icons loaded dynamically -->
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home" style="width: 20px;"></i> الرئيسية</a></li>
+                    <li><a href="services.html"><i class="fas fa-magic" style="width: 20px;"></i> خدماتنا</a></li>
+                    <li><a href="doctors.html"><i class="fas fa-user-md" style="width: 20px;"></i> الأطباء</a></li>
+                    <li><a href="offers.html"><i class="fas fa-percentage" style="width: 20px;"></i> العروض</a></li>
+                    <li><a href="booking.html"><i class="fas fa-calendar-check" style="width: 20px;"></i> احجز موعداً</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>روابط قانونية</h4>
+                <ul id="footer-legal-links">
+                    <!-- Legal links loaded dynamically -->
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>معلومات التواصل</h4>
+                <ul id="footer-contact-list">
+                    <!-- Contact info loaded dynamically -->
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2026 عيادات بيلا فيتا</p>
+            <p style="opacity: 0.6; font-size: 0.8rem;">عيادات بيلا فيتا للتجميل والجلدية - المنصورة ، مصر</p>
+        </div>
+    </footer>
+</body>
+</html>

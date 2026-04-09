@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد | Bella Vita Clinics</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <link rel="stylesheet" href="css/style.css?v=3.9">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --glass-bg: rgba(10, 10, 10, 0.4);
+            --glass-border: rgba(212, 175, 55, 0.2);
+            --glass-blur: blur(20px);
+            --premium-gradient: linear-gradient(135deg, var(--gold), #f3e5ab);
+            --soft-glow: 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .booking-section { padding: 40px 20px 100px; min-height: 90vh; }
+        
+        .booking-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 30px;
+            align-items: start;
+        }
+
+        @media (max-width: 992px) {
+            .booking-container { grid-template-columns: 1fr; }
+            .sidebar-summary { display: none; }
+        }
+
+        .booking-wizard {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            padding: 40px;
+            border-radius: 40px;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        
+        /* New Minimal Progress Tracker */
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 60px;
+            padding: 0 20px;
+            position: relative;
+        }
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50px;
+            right: 50px;
+            height: 1px;
+            background: rgba(255,255,255,0.05);
+            z-index: 0;
+        }
+        .step-item {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #111;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: #555;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .step-item.active .step-circle {
+            background: var(--gold);
+            color: #000;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            transform: scale(1.1);
+        }
+        .step-item.completed .step-circle {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .step-item span {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .step-item.active span { color: var(--gold); font-weight: 700; transform: translateY(2px); }
+
+        /* Step Transitions */
+        .step { display: none; transform: translateY(30px); opacity: 0; transition: all 0.6s cubic-bezier(0.2, 1, 0.3, 1); }
+        .step.active { display: block; transform: translateY(0); opacity: 1; }
+        
+        .booking-title { margin-bottom: 35px; text-align: right; font-size: 1.8rem; letter-spacing: -0.5px; }
+        .booking-subtitle { color: #888; font-size: 0.95rem; margin-top: -30px; margin-bottom: 30px; }
+        
+        /* Selection Cards */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .option-card {
+            background: rgba(255,255,255,0.01);
+            padding: 30px 25px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        .option-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--premium-gradient);
+            opacity: 0;
+            transition: 0.4s;
+            z-index: 0;
+        }
+        .option-card > * { position: relative; z-index: 1; transition: 0.3s; }
+        
+        .option-card:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateY(-8px);
+            background: rgba(212, 175, 55, 0.03);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        .option-card.selected {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.08);
+            box-shadow: var(--soft-glow);
+        }
+        .option-card.selected h4 { color: var(--gold); }
+        .option-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(212, 175, 55, 0.1);
+            padding: 5px;
+            background: rgba(212, 175, 55, 0.05);
+        }
+        .option-card i { font-size: 2.5rem; color: var(--gold); margin-bottom: 5px; }
+        .option-card h4 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+        .option-card p { font-size: 0.9rem; color: #888; margin: 0; line-height: 1.5; }
+
+        /* Sidebar Summary (The Receipt) */
+        .sidebar-summary {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-radius: 35px;
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            position: sticky;
+            top: 120px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+        .summary-header {
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.2);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .summary-header h3 { font-size: 1.4rem; color: var(--gold); margin: 0; }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            animation: fadeInRight 0.5s ease both;
+        }
+        .summary-row .label { font-size: 0.85rem; color: #888; display: flex; align-items: center; gap: 8px; }
+        .summary-row .value { font-size: 0.95rem; font-weight: 600; color: #fff; text-align: left; }
+        
+        /* Time & Date specific styles */
+        .availability-banner {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .availability-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+        .availability-banner:hover {
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: rgba(212, 175, 55, 0.08);
+        }
+        .availability-banner:hover::before { transform: translateX(100%); }
+        .availability-banner .banner-main { display: flex; align-items: center; gap: 20px; }
+        .banner-icon { font-size: 1.8rem; color: var(--gold); }
+        .banner-toggle { 
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            transition: 0.4s;
+        }
+        .availability-banner.active .banner-toggle { transform: rotate(180deg); background: var(--gold); color: #000; }
+        
+        #detailed-schedule-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            margin-top: -15px;
+        }
+        #detailed-schedule-container.active {
+            max-height: 1000px;
+            opacity: 1;
+            margin-bottom: 30px;
+            margin-top: 0;
+        }
+        .slot-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 12px;
+            margin: 25px 0;
+        }
+        .slot-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .slot-card:hover { border-color: var(--gold); background: rgba(212, 175, 55, 0.05); }
+        .slot-card.selected { background: var(--gold); border-color: var(--gold); color: #000; box-shadow: var(--soft-glow); }
+        .slot-card.selected * { color: #000 !important; }
+
+        /* Wizard Footer */
+        .wizard-footer {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .btn-prev { background: rgba(255,255,255,0.03); color: #888; border: 1px solid rgba(255,255,255,0.1); }
+        .btn-next { min-width: 180px; }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Success UI */
+        #success-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(15px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .success-card {
+            background: #050505;
+            width: 90%;
+            max-width: 500px;
+            padding: 60px 40px;
+            border-radius: 40px;
+            border: 1px solid var(--gold);
+            text-align: center;
+            box-shadow: 0 0 100px rgba(212, 175, 55, 0.1);
+        }
+        .success-icon { font-size: 5rem; color: #4CAF50; margin-bottom: 25px; text-shadow: 0 0 30px rgba(76, 175, 80, 0.3); }
+        .serial-tag {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-family: monospace;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            margin: 25px 0;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Enhanced Lux Calendar Styles */
+        .calendar-container {
+            background: rgba(10, 10, 10, 0.45);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 25px;
+            margin-top: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        .calendar-container::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            z-index: 0;
+        }
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 0 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .calendar-header h4 { 
+            color: var(--gold); 
+            margin: 0; 
+            font-size: 1.3rem;
+            font-family: 'El Messiri', sans-serif;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+        .calendar-nav { display: flex; gap: 12px; }
+        .calendar-nav button {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--gold);
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .calendar-nav button:hover { 
+            background: var(--gold); 
+            color: #000;
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .calendar-weekday {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+            padding-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 1rem;
+            color: #777;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid transparent;
+            position: relative;
+        }
+        .calendar-day.other-month { opacity: 0.1; cursor: default; pointer-events: none; }
+        .calendar-day.available {
+            background: rgba(212, 175, 55, 0.04);
+            border-color: rgba(212, 175, 55, 0.1);
+            color: #eee;
+            font-weight: 500;
+        }
+        .calendar-day.available:hover {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: var(--gold);
+            color: #fff;
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+        .calendar-day.selected {
+            background: var(--premium-gradient) !important;
+            color: #000 !important;
+            font-weight: 800;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+            transform: scale(1.1) translateY(-4px);
+        }
+        .calendar-day.today { 
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+        .calendar-day.today::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+        .calendar-day:not(.available):not(.other-month) {
+            opacity: 0.25;
+            cursor: not-allowed;
+        }
+
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .schedule-card {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            align-items: center;
+            background: transparent;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 18px 25px;
+            text-align: right;
+            transition: all 0.3s ease;
+        }
+        .schedule-card:last-child { border-bottom: none; }
+        .schedule-card:hover { 
+            background: rgba(212, 175, 55, 0.05);
+            padding-right: 30px;
+        }
+        .schedule-card .day-name { 
+            color: var(--gold); 
+            font-weight: 800; 
+            font-size: 1.05rem; 
+            margin: 0;
+            position: relative;
+        }
+        .schedule-card .time-range { 
+            color: #ccc; 
+            font-size: 0.95rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px;
+            justify-content: flex-start;
+        }
+        .schedule-card i { font-size: 0.9rem; color: var(--gold); opacity: 0.7; }
+        .schedule-card .time-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        /* Auth Modal Styling */
+        #premium-loader {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100000;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+        .auth-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(15px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 20000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .auth-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+        .auth-modal-content {
+            background: #141414;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            width: 90%;
+            max-width: 450px;
+            border-radius: 35px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            transform: scale(0.85);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .auth-modal.active .auth-modal-content {
+            transform: scale(1);
+        }
+        .auth-icon-circle {
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--gold);
+            font-size: 2rem;
+            animation: authPulse 2s infinite;
+        }
+        @keyframes authPulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+        .auth-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .auth-btn {
+            padding: 15px;
+            border-radius: 18px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .auth-btn-login {
+            background: var(--gold);
+            color: #000;
+        }
+        .auth-btn-login:hover {
+            background: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+        .auth-btn-reg {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+        .auth-btn-reg:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--gold);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Required Modal -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-icon-circle">
+                <i class="fas fa-user-lock"></i>
+            </div>
+            <h2 style="color: #fff; margin-bottom: 10px;">خطوة واحدة باقية</h2>
+            <p style="color: #888; line-height: 1.6;">يرجى تسجيل الدخول أو إنشاء حساب جديد لإتمام حجز موعدك بنجاح في عيادة بيلا فيتا.</p>
+            
+            <div class="auth-btn-group">
+                <a href="login.html?mode=login" class="auth-btn auth-btn-login">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </a>
+                <a href="login.html?mode=register" class="auth-btn auth-btn-reg">
+                    <i class="fas fa-user-plus"></i> إنشاء حساب جديد
+                </a>
+            </div>
+            
+            <button onclick="closeAuthModal()" style="background: none; border: none; color: #555; margin-top: 20px; cursor: pointer; text-decoration: underline;">المتابعة لاحقاً</button>
+        </div>
+    </div>
+
+    <!-- Gold Spinner Loader -->
+    <div id="premium-loader" style="display: flex; opacity: 1; pointer-events: all;">
+        <div class="loader-spinner"></div>
+    </div>
+    <header>
+        <nav class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Bella Vita Logo" onerror="this.src='https://via.placeholder.com/150x50?text=Bella+Vita'">
+                </a>
+            </div>
+
+            <div class="nav-actions-mobile" style="display: none; align-items: center; gap: 15px; order: 2;">
+                <!-- Cart stays visible on mobile -->
+                <div class="nav-cart-item">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </div>
+                <button class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">خدماتنا</a></li>
+                <li><a href="doctors.html">الأطباء</a></li>
+                <li><a href="articles.html">المقالات</a></li>
+                <li><a href="offers.html">العروض</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a href="booking.html" class="active btn-primary" style="padding: 8px 15px;">احجز موعداً</a></li>
+                <li id="auth-nav-item">
+                    <a href="login.html" style="font-size: 0.9rem; opacity: 0.8;"><i class="fas fa-user-circle"></i> دخول</a>
+                </li>
+                <!-- Desktop Cart -->
+                <li class="nav-cart-item desktop-only" style="display: flex; align-items: center; margin-right: 20px;">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <script src="js/api.js?v=3"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js?v=1.1"></script>
+    <script>
+        // Failsafe to remove premium loader
+        function hideLoader() {
+            const loader = document.getElementById('premium-loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 600);
+            }
+        }
+
+        function copyBookingSerial() {
+            const serial = document.getElementById('serial-display').innerText;
+            navigator.clipboard.writeText(serial).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const icon = btn.querySelector('i');
+                icon.className = 'fas fa-check';
+                btn.style.background = '#2ecc71';
+                setTimeout(() => {
+                    icon.className = 'fas fa-copy';
+                    btn.style.background = '';
+                }, 2000);
+            });
+        }
+
+        function createConfetti() {
+            const colors = ['#D4AF37', '#ffffff', '#2ecc71', '#f1c40f'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `confetti-fall ${2 + Math.random() * 2}s linear forwards`;
+                confetti.style.width = 5 + Math.random() * 10 + 'px';
+                confetti.style.height = 5 + Math.random() * 10 + 'px';
+                confetti.style.borderRadius = '2px';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        function toggleCalendarMenu(e) {
+            if (e) e.stopPropagation();
+            const menu = document.getElementById('calendar-menu');
+            const overlay = document.getElementById('calendar-overlay');
+            const isActive = menu.classList.contains('active');
+            
+            if (isActive) {
+                menu.classList.remove('active');
+                setTimeout(() => menu.style.display = 'none', 300);
+                overlay.style.display = 'none';
+            } else {
+                menu.style.display = 'flex';
+                overlay.style.display = 'block';
+                setTimeout(() => menu.classList.add('active'), 10);
+            }
+        }
+
+        function handleCalendar(e, type) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            try {
+                if (!bookingData || !bookingData.date) {
+                    console.error("Missing booking data for calendar");
+                    return;
+                }
+
+                // Defensive data lookup
+                const branchName = (allBranches && allBranches.length > 0) ? 
+                    (allBranches.find(b => parseInt(b.id) === parseInt(bookingData.branch_id))?.name || 'Bella Vita Clinic') : 'Bella Vita Clinic';
+                
+                const serviceTitle = (allServices && allServices.length > 0) ? 
+                    (allServices.find(s => parseInt(s.id) === parseInt(bookingData.service_id))?.title || 'Consultation') : 'Consultation';
+                
+                const doctorName = (allDoctors && allDoctors.length > 0) ? 
+                    (allDoctors.find(d => parseInt(d.id) === parseInt(bookingData.doctor_id))?.name || '') : '';
+
+                // Ensure date is a string and formatted correctly
+                const rawDate = String(bookingData.date).split('T')[0];
+                const dateStr = rawDate.replace(/-/g, '');
+                
+                const title = `Bella Vita - ${serviceTitle}`;
+                const details = `موعد مع د. ${doctorName} - ${serviceTitle}`;
+                const location = branchName;
+
+                if (type === 'google') {
+                    const url = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}&dates=${dateStr}T120000Z/${dateStr}T130000Z`;
+                    window.open(url, '_blank');
+                } else if (type === 'outlook') {
+                    const url = `https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=${encodeURIComponent(title)}&body=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}&startdt=${rawDate}T12:00:00&enddt=${rawDate}T13:00:00`;
+                    window.open(url, '_blank');
+                } else {
+                    downloadICS(title, details, location, dateStr);
+                }
+
+                // Close menu AFTER action to avoid gesture issues
+                setTimeout(() => toggleCalendarMenu(), 100);
+
+            } catch (err) {
+                console.error("Calendar error:", err);
+                // Fallback attempt for download if logic above fails
+                if (type === 'apple' && bookingData && bookingData.date) {
+                    downloadICS('موعد بيلا فيتا', 'موعد في عيادة بيلا فيتا', 'Bella Vita', String(bookingData.date).split('T')[0].replace(/-/g, ''));
+                }
+            }
+        }
+
+        function downloadICS(title, details, location, dateStr) {
+            const startStr = dateStr + 'T120000Z';
+            const endStr = dateStr + 'T130000Z';
+            
+            const icsData = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'BEGIN:VEVENT',
+                `SUMMARY:${title}`,
+                `DESCRIPTION:${details}`,
+                `LOCATION:${location}`,
+                `DTSTART:${startStr}`,
+                `DTEND:${endStr}`,
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\n');
+
+            const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'bella-vita-booking.ics');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+
+    <main>
+        <section class="subpage-hero" id="booking-hero" fetchpriority="high">
+            <div class="subpage-hero-content reveal">
+                <h1>حجز موعد استشارة</h1>
+                <p>خطوتك الأولى نحو الجمال تبدأ من هنا. احجزي موعدك الآن مع خبرائنا.</p>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+                <span class="scroll-text">بدء عملية الحجز</span>
+            </div>
+        </section>
+
+        <div class="booking-section">
+            <div class="booking-container">
+                <!-- Main Wizard -->
+                <div class="booking-wizard">
+                    <!-- Progress Tracker -->
+                    <div class="progress-steps">
+                        <div class="step-item active" data-step="1">
+                            <div class="step-circle"><i class="fas fa-hospital"></i></div>
+                            <span>الفرع</span>
+                        </div>
+                        <div class="step-item" data-step="2">
+                            <div class="step-circle"><i class="fas fa-notes-medical"></i></div>
+                            <span>الخدمة</span>
+                        </div>
+                        <div class="step-item" data-step="3">
+                            <div class="step-circle"><i class="fas fa-user-md"></i></div>
+                            <span>الطبيب</span>
+                        </div>
+                        <div class="step-item" data-step="4">
+                            <div class="step-circle"><i class="fas fa-clock"></i></div>
+                            <span>الموعد</span>
+                        </div>
+                        <div class="step-item" data-step="5">
+                            <div class="step-circle"><i class="fas fa-file-invoice"></i></div>
+                            <span>التأكيد</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Branch -->
+                    <div class="step active" id="step-1">
+                        <h3 class="booking-title">أين تودين زيارتنا؟</h3>
+                        <p class="booking-subtitle">اختاري الفرع الأقرب والأنسب لكِ للبدء</p>
+                        <div class="options-grid" id="branches-list">
+                            <p style="text-align: center; color: var(--gold); grid-column: 1/-1;">جاري تحميل الفروع...</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Service -->
+                    <div class="step" id="step-2">
+                        <h3 class="booking-title">اختاري الخدمة المطلوبة</h3>
+                        <p class="booking-subtitle">تألقي بخدماتنا المتميزة والمصممة خصيصاً لكِ</p>
+                        
+                        <!-- Search Filter for Services -->
+                        <div class="search-container">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="service-search" placeholder="ابحثي عن خدمة معينة..." oninput="filterServicesLocal()">
+                        </div>
+
+                        <div class="options-grid" id="services-list">
+                            <div style="text-align: center; color: #888; grid-column: 1/-1; padding: 40px; border: 1px dashed #333; border-radius: 20px;">
+                                <i class="fas fa-arrow-right-to-bracket" style="font-size: 2rem; color: var(--gold); margin-bottom: 15px; display: block;"></i>
+                                يرجى اختيار الفرع أولاً لتحديد الخدمات المتاحة.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Doctor -->
+                    <div class="step" id="step-3">
+                        <h3 class="booking-title">اختاري طبيبك المفضل</h3>
+                        <p class="booking-subtitle">نخبة من أفضل الأطباء والخبراء في انتظارك</p>
+                        
+                        <!-- Search Filter for Doctors -->
+                        <div class="search-container">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="doctor-search" placeholder="ابحثي عن طبيب معين..." oninput="filterDoctorsLocal()">
+                        </div>
+
+                        <div id="doctor-filter-msg" style="text-align:right; color:#888; margin-bottom:20px; font-size:0.9rem;"></div>
+                        <div class="options-grid" id="doctors-list">
+                            <div style="text-align: center; color: #888; grid-column: 1/-1; padding: 40px; border: 1px dashed #333; border-radius: 20px;">
+                                <i class="fas fa-user-md" style="font-size: 2rem; color: var(--gold); margin-bottom: 15px; display: block;"></i>
+                                يرجى اختيار الفرع والخدمة أولاً لتحديد الأطباء المتاحين.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Date & Time -->
+                    <div class="step" id="step-4">
+                        <h3 class="booking-title">اختاري الموعد المناسب</h3>
+                        <p class="booking-subtitle">حددي التاريخ والوقت المفضلين لزيارتك</p>
+                        
+                        <div id="availability-ticket" class="availability-banner" onclick="toggleSchedule()">
+                            <div class="banner-main">
+                                <div class="banner-icon"><i class="fas fa-calendar-alt"></i></div>
+                                <div class="banner-text">
+                                    <h5 id="banner-doc-name" style="color: var(--gold); margin: 0 0 4px; font-size: 1.1rem;">جدول المواعيد</h5>
+                                    <p id="banner-doc-schedule" style="margin: 0; font-size: 0.85rem; color: #888;">اضغطي لعرض المواعيد المتاحة</p>
+                                </div>
+                            </div>
+                            <div class="banner-toggle"><i class="fas fa-chevron-down"></i></div>
+                        </div>
+
+                        <div id="detailed-schedule-container">
+                            <!-- Detailed Schedule List -->
+                            <div id="detailed-schedule" class="schedule-list">
+                                <!-- Populated Dynamically -->
+                            </div>
+                            <div class="schedule-notice" style="background: rgba(212,175,55,0.05); padding: 12px 20px; border-radius: 12px; border-right: 3px solid var(--gold); font-size: 0.85rem; color: #ccc;">
+                                <i class="fas fa-info-circle" style="color: var(--gold); margin-left: 8px;"></i>
+                                يرجى اختيار يوم عمل من الجدول أعلاه، ثم تحديده من التقويم بالأسفل.
+                            </div>
+                        </div>
+
+                        <!-- Visual Calendar -->
+                        <div class="calendar-container">
+                            <div class="calendar-header">
+                                <h4 id="calendar-month-year">مارس 2025</h4>
+                                <div class="calendar-nav">
+                                    <button onclick="changeMonth(-1)"><i class="fas fa-chevron-right"></i></button>
+                                    <button onclick="changeMonth(1)"><i class="fas fa-chevron-left"></i></button>
+                                </div>
+                            </div>
+                            <div class="calendar-grid" id="calendar-grid">
+                                <!-- Populated Dynamically -->
+                            </div>
+                        </div>
+
+                        <div style="padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 25px;">
+                            <label style="display: block; margin-bottom: 12px; color: #888; font-size: 0.9rem;">أو اختاري يوماً من التقويم أعلاه:</label>
+                            <div id="manual-date-results"></div>
+                            <input type="hidden" id="booking-date">
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 30px;">
+                            <label style="display: block; margin-bottom: 10px; color: #888;">ملاحظات إضافية:</label>
+                            <textarea id="booking-notes" placeholder="أي تفاصيل تودين إخبارنا بها..." 
+                                      style="width: 100%; min-height: 100px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; color: #fff; padding: 15px; resize: none;"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Final Confirmation -->
+                    <div class="step" id="step-5">
+                        <h3 class="booking-title">تأكيد الحجز النهائي</h3>
+                        <p class="booking-subtitle">يرجى مراجعة كافة البيانات قبل تأكيد الطلب</p>
+                        
+                        <!-- Summary Mobile Only or Final Step Main -->
+                        <div class="summary-card" id="booking-summary-card" style="margin-bottom: 30px;">
+                            <!-- Populated dynamically -->
+                        </div>
+                        
+                        <div style="text-align: center; background: rgba(212,175,55,0.05); padding: 20px; border-radius: 20px; border: 1px solid rgba(212,175,55,0.1);">
+                            <p style="margin: 0; color: #aaa; font-size: 0.9rem;">بضغطك على "تأكيد الحجز"، أنتِ تؤكدين صحة البيانات أعلاه.</p>
+                        </div>
+                    </div>
+
+                    <div class="wizard-footer">
+                        <button class="btn-primary btn-prev" onclick="prevStep()" id="prev-btn" disabled>السابق</button>
+                        <button class="btn-primary btn-next" onclick="nextStep()" id="next-btn">التالي <i class="fas fa-chevron-left" style="margin-right: 8px;"></i></button>
+                    </div>
+                </div>
+
+                <!-- Live Summary Sidebar -->
+                <aside class="sidebar-summary">
+                    <div class="summary-header">
+                        <h3>ملخص الحجز</h3>
+                    </div>
+                    <div id="live-summary-content">
+                        <div class="summary-row">
+                            <span class="label"><i class="fas fa-hospital"></i> الفرع</span>
+                            <span class="value" id="summary-branch">لم يتم الاختيار</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="label"><i class="fas fa-magic"></i> الخدمة</span>
+                            <span class="value" id="summary-service">لم يتم الاختيار</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="label"><i class="fas fa-user-md"></i> الطبيب</span>
+                            <span class="value" id="summary-doctor">لم يتم الاختيار</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="label"><i class="fas fa-calendar-alt"></i> الموعد</span>
+                            <span class="value" id="summary-time">لم يتم الاختيار</span>
+                        </div>
+                        
+                        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px dashed rgba(255,255,255,0.1);">
+                            <div class="summary-row" style="margin-bottom: 0;">
+                                <span class="label" style="color: var(--gold); font-weight: bold;">الإجمالي التقريبي</span>
+                                <span class="value" id="summary-price" style="color: var(--gold); font-size: 1.2rem;">0 ج.م</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <!-- Success Modal Modernized -->
+        <div id="success-modal">
+            <div class="success-card">
+                <i class="fas fa-check-circle success-icon"></i>
+                <h2 style="color: var(--gold); margin-bottom: 10px;">تم الحجز بنجاح!</h2>
+                <p style="color: #888; margin-bottom: 25px;">شكراً لثقتك بنا. يسعدنا استقبالك في الموعد المحدد.</p>
+                
+                <!-- Booking Recap -->
+                <div class="booking-recap" id="success-recap">
+                    <!-- Populated via JS -->
+                </div>
+
+                <p style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">رقم الحجز الخاص بك (يرجى إظهاره للاستقبال):</p>
+                <div class="serial-container">
+                    <div class="serial-tag" id="serial-display">BV-0000</div>
+                    <button class="copy-btn" title="نسخ الرقم" onclick="copyBookingSerial()">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+
+                <div class="success-actions">
+                    <button class="btn-primary" onclick="window.location.href='index.html'">
+                        <i class="fas fa-home"></i> الرئيسية
+                    </button>
+                    <button class="btn-glass-gold" onclick="window.location.href='account.html#bookings'">
+                        <i class="fas fa-calendar-alt"></i> حجوزاتي
+                    </button>
+                    <div class="calendar-wrapper">
+                        <button class="btn-glass-gold calendar-btn" onclick="toggleCalendarMenu(event)">
+                            <i class="fas fa-plus"></i> إضافة للتقويم
+                        </button>
+                        <div class="calendar-menu" id="calendar-menu">
+                            <button class="menu-item" type="button" onclick="handleCalendar(event, 'google')">
+                                <i class="fab fa-google" style="color: #4285F4;"></i> Google Calendar
+                            </button>
+                            <button class="menu-item" type="button" onclick="handleCalendar(event, 'outlook')">
+                                <i class="fab fa-windows" style="color: #00A4EF;"></i> Outlook / Office
+                            </button>
+                            <button class="menu-item" type="button" onclick="handleCalendar(event, 'apple')">
+                                <i class="fab fa-apple"></i> Apple / Standard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlay to close menu -->
+        <div class="calendar-overlay" id="calendar-overlay" onclick="toggleCalendarMenu(event)"></div>
+
+        <!-- Mobile Sticky Summary -->
+        <div id="mobile-summary-bar" class="mobile-sticky-summary">
+            <div class="mobile-summary-info">
+                <span class="mobile-summary-label">الخدمة المختارة</span>
+                <span id="mobile-summary-text" class="mobile-summary-value" style="font-weight: 400; font-size: 0.8rem;">اروع الخدمات في انتظارك</span>
+            </div>
+            <div class="mobile-summary-price" id="mobile-summary-price">0 ج.م</div>
+        </div>
+    </div>
+
+    <!-- Core Scripts already loaded above -->
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+        let bookingData = {
+            branch_id: null,
+            service_id: null,
+            doctor_id: null,
+            date: null,
+            time: null,
+            notes: ""
+        };
+
+        const daysArToEn = { 'الأحد': 0, 'الاثنين': 1, 'الثلاثاء': 2, 'الأربعاء': 3, 'الخميس': 4, 'الجمعة': 5, 'السبت': 6 };
+
+        let allServices = [];
+        let allDoctors = [];
+        let allBranches = [];
+
+        // Load Settings for Dynamic Background
+        async function loadSettings() {
+            try {
+                const settings = await api.get('/settings');
+                const hero = document.getElementById('booking-hero');
+                if (hero && settings && settings.booking_hero_bg) {
+                    hero.style.background = `linear-gradient(to bottom, rgba(5, 5, 5, 0.7), rgba(5, 5, 5, 0.2), rgba(5, 5, 5, 0.9)), url('${settings.booking_hero_bg}') center/cover fixed`;
+                    hero.style.backgroundSize = 'cover';
+                    hero.style.backgroundPosition = 'center';
+                    hero.style.backgroundAttachment = 'fixed';
+                }
+            } catch (e) { console.error("Settings load fail", e); }
+        }
+        loadSettings();
+
+        async function loadOptions() {
+            // Show Skeletons
+            const skeletonHtml = Array(4).fill('<div class="skeleton-card"></div>').join('');
+            document.getElementById('branches-list').innerHTML = skeletonHtml;
+            document.getElementById('services-list').innerHTML = skeletonHtml;
+
+            const [services, doctors, branches] = await Promise.all([
+                api.get('/services'),
+                api.get('/doctors'),
+                api.get('/branches')
+            ]);
+
+            allServices = services || [];
+            allDoctors = doctors || [];
+            allBranches = branches || [];
+            
+            // Hide Loader after options are loaded
+            const loader = document.getElementById('premium-loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }
+
+            // Set min date to today
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('booking-date');
+            if (dateInput) dateInput.min = today;
+
+            if (branches) {
+                document.getElementById('branches-list').innerHTML = branches.map((b, i) => `
+                    <div class="option-card fade-in-up" style="animation-delay: ${i * 0.1}s" data-id="${b.id}" onclick="selectOption('branch', ${b.id}, this)">
+                        <i class="fas fa-hospital"></i>
+                        <h4>${b.name}</h4>
+                        <p>${b.address}</p>
+                    </div>
+                `).join('');
+            }
+
+            if (services) {
+                renderServices(services);
+            }
+        }
+
+        function renderServices(list) {
+            const container = document.getElementById('services-list');
+            if (!list || list.length === 0) {
+                container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #555;">لا توجد خدمات تطابق بحثك</p>';
+                return;
+            }
+            container.innerHTML = list.map((s, i) => `
+                <div class="option-card fade-in-up" style="animation-delay: ${i * 0.05}s" data-id="${s.id}" onclick="selectOption('service', ${s.id}, this)">
+                    <i class="fas fa-sparkles"></i>
+                    <h4>${s.title}</h4>
+                    <p>${s.price ? 'السعر: ' + s.price + ' ج.م' : ''}</p>
+                </div>
+            `).join('');
+        }
+
+        function filterServicesLocal() {
+            const query = document.getElementById('service-search').value.toLowerCase();
+            const filtered = allServices.filter(s => 
+                s.title.toLowerCase().includes(query) || 
+                (s.description && s.description.toLowerCase().includes(query))
+            );
+            renderServices(filtered);
+        }
+
+        function filterDoctorsLocal() {
+            const query = document.getElementById('doctor-search').value.toLowerCase();
+            const selectedBranch = parseInt(bookingData.branch_id);
+            const selectedService = parseInt(bookingData.service_id);
+
+            const filtered = allDoctors.filter(d => {
+                const matchesSearch = d.name.toLowerCase().includes(query) || d.specialty.toLowerCase().includes(query);
+                if (!matchesSearch) return false;
+
+                try {
+                    if (d.specialized_services && d.specialized_services.trim() !== "") {
+                        const specialized = d.specialized_services.split(',').map(s => s.trim());
+                        if (!specialized.includes(selectedService.toString())) return false;
+                    }
+                    const avail = JSON.parse(d.availability || '[]');
+                    const hasBranchInAvail = avail.some(row => parseInt(row.branch_id) === selectedBranch);
+                    const isDirectBranch = d.branch_id && parseInt(d.branch_id) === selectedBranch;
+                    return hasBranchInAvail || isDirectBranch;
+                } catch(e) { return true; }
+            });
+
+            renderDoctorsList(filtered);
+        }
+        
+        function selectOption(type, id, element) {
+            console.log(`Selecting ${type}:`, id);
+            const container = element.parentElement;
+            container.querySelectorAll('.option-card').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+
+            // Force numeric ID from dataset if available, fallback to arg
+            const numericId = parseInt(element.dataset.id || id);
+            
+            if (isNaN(numericId)) {
+                console.error(`Selection error: ${type} ID is NaN`, id, element.dataset.id);
+                return;
+            }
+
+            if (type === 'branch') {
+                if (bookingData.branch_id !== numericId) {
+                    bookingData.service_id = null;
+                    bookingData.doctor_id = null;
+                    bookingData.date = null;
+                    bookingData.time = null;
+                    
+                    document.getElementById('services-list').querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+                    document.getElementById('doctors-list').innerHTML = `
+                        <div style="text-align: center; color: #888; grid-column: 1/-1; padding: 40px; border: 1px dashed #333; border-radius: 20px;">
+                            <i class="fas fa-user-md" style="font-size: 2rem; color: var(--gold); margin-bottom: 15px; display: block;"></i>
+                            يرجى اختيار الفرع والخدمة أولاً لتحديد الأطباء المتاحين.
+                        </div>`;
+                }
+                bookingData.branch_id = numericId;
+                const branch = allBranches.find(b => parseInt(b.id) === numericId);
+                updateLiveSummary('branch', branch ? branch.name : 'لم يتم الاختيار');
+            } else if (type === 'service') {
+                if (bookingData.service_id !== numericId) {
+                    bookingData.doctor_id = null;
+                    bookingData.date = null;
+                    bookingData.time = null;
+                }
+                bookingData.service_id = numericId;
+                const service = allServices.find(s => parseInt(s.id) === numericId);
+                updateLiveSummary('service', service ? service.title : 'لم يتم الاختيار');
+                updateLiveSummary('price', service && service.price ? `${service.price} ج.م` : 'سيتم التحديد في العيادة');
+                
+                // Update Mobile Summary
+                const mobSum = document.getElementById('mobile-summary-bar');
+                if (window.innerWidth < 992) {
+                    mobSum.style.display = 'flex';
+                    document.getElementById('mobile-summary-text').innerText = service ? service.title : 'اروع الخدمات في انتظارك';
+                    document.getElementById('mobile-summary-price').innerText = service && service.price ? `${service.price} ج.م` : '0 ج.م';
+                }
+            } else if (type === 'doctor') {
+                bookingData.doctor_id = numericId;
+                const doctor = allDoctors.find(d => parseInt(d.id) === numericId);
+                updateLiveSummary('doctor', doctor ? `د. ${doctor.name}` : 'لم يتم الاختيار');
+            }
+
+            updateButtons();
+            saveBookingState();
+        }
+
+        function saveBookingState() {
+            localStorage.setItem('pending_booking', JSON.stringify(bookingData));
+            localStorage.setItem('booking_current_step', currentStep);
+        }
+
+        function updateLiveSummary(type, value) {
+            const el = document.getElementById(`summary-${type}`);
+            if (el) {
+                el.innerText = value;
+                el.parentElement.style.animation = 'none';
+                el.parentElement.offsetHeight; 
+                el.parentElement.style.animation = 'fadeInRight 0.5s ease both';
+            }
+        }
+
+        function filterDoctors() {
+            const selectedBranch = parseInt(bookingData.branch_id);
+            const selectedService = parseInt(bookingData.service_id);
+            const branchName = allBranches.find(b => parseInt(b.id) === selectedBranch)?.name || '';
+            
+            console.log('Filtering Doctors for Branch:', selectedBranch, 'Service:', selectedService);
+
+            // Show Skeletons while filtering (briefly for effect)
+            document.getElementById('doctors-list').innerHTML = Array(3).fill('<div class="skeleton-card"></div>').join('');
+
+            const filtered = allDoctors.filter(d => {
+                try {
+                    if (d.specialized_services && d.specialized_services.trim() !== "") {
+                        const specialized = d.specialized_services.split(',').map(s => s.trim());
+                        if (!specialized.includes(selectedService.toString())) return false;
+                    }
+                    const avail = JSON.parse(d.availability || '[]');
+                    const hasBranchInAvail = avail.some(row => parseInt(row.branch_id) === selectedBranch);
+                    const isDirectBranch = d.branch_id && parseInt(d.branch_id) === selectedBranch;
+                    return hasBranchInAvail || isDirectBranch;
+                } catch(e) { return true; }
+            });
+
+            setTimeout(() => renderDoctorsList(filtered, branchName), 300);
+        }
+
+        function renderDoctorsList(list, branchName = '') {
+            const container = document.getElementById('doctors-list');
+            const filterMsg = document.getElementById('doctor-filter-msg');
+            if (filterMsg && branchName) filterMsg.innerText = `الأطباء المتخصصون في هذه الخدمة بفرع ${branchName}:`;
+            
+            if (!list || list.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; color: #888; padding: 40px; border: 1px dashed #333; border-radius: 20px;">
+                        <i class="fas fa-user-md-slash" style="font-size: 2.5rem; color: #555; margin-bottom: 15px; display: block;"></i>
+                        نعتذر، لا يوجد أطباء متاحون لهذه الخدمة في هذا الفرع حالياً.
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = list.map((d, i) => `
+                <div class="option-card fade-in-up" style="animation-delay: ${i * 0.1}s" data-id="${d.id}" onclick="selectOption('doctor', ${d.id}, this)">
+                    <img src="${d.image_url || ''}" onerror="this.src='assets/img/doctor-male.png'">
+                    <h4>د. ${d.name}</h4>
+                    <p>${d.specialty}</p>
+                </div>
+            `).join('');
+        }
+
+        function toggleSchedule() {
+            const banner = document.getElementById('availability-ticket');
+            const container = document.getElementById('detailed-schedule-container');
+            const isActive = banner.classList.contains('active');
+            
+            if (isActive) {
+                banner.classList.remove('active');
+                container.classList.remove('active');
+            } else {
+                banner.classList.add('active');
+                container.classList.add('active');
+            }
+        }
+
+        let currentCalendarDate = new Date();
+        const monthsAr = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+        const weekdaysAr = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
+
+        function changeMonth(delta) {
+            currentCalendarDate.setMonth(currentCalendarDate.getMonth() + delta);
+            const doctor = allDoctors.find(d => parseInt(d.id) === parseInt(bookingData.doctor_id));
+            if (!doctor) return;
+            const avail = JSON.parse(doctor.availability || '[]');
+            const branchAvail = avail.filter(a => parseInt(a.branch_id) === parseInt(bookingData.branch_id));
+            renderCalendar(branchAvail);
+        }
+
+        function renderCalendar(branchAvail) {
+            const grid = document.getElementById('calendar-grid');
+            const monthYearTitle = document.getElementById('calendar-month-year');
+            if (!grid || !monthYearTitle) return;
+
+            const year = currentCalendarDate.getFullYear();
+            const month = currentCalendarDate.getMonth();
+            monthYearTitle.innerText = `${monthsAr[month]} ${year}`;
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const today = new Date();
+
+            grid.innerHTML = weekdaysAr.map(d => `<div class="calendar-weekday">${d}</div>`).join('');
+
+            // Empty cells for first week
+            for (let i = 0; i < firstDay; i++) {
+                grid.innerHTML += `<div class="calendar-day other-month"></div>`;
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const dateObj = new Date(year, month, d);
+                const dayIdx = dateObj.getDay();
+                
+                const dayMatch = branchAvail.find(a => daysArToEn[a.day] === dayIdx);
+                const isAvailable = !!dayMatch;
+                const isSelected = bookingData.date === dateStr;
+                const isToday = today.getDate() === d && today.getMonth() === month && today.getFullYear() === year;
+
+                grid.innerHTML += `
+                    <div class="calendar-day ${isAvailable ? 'available' : ''} ${isSelected ? 'selected' : ''} ${isToday ? 'today' : ''}" 
+                         ${isAvailable ? `onclick="selectCalendarDate('${dateStr}')"` : ''}>
+                        ${d}
+                    </div>
+                `;
+            }
+        }
+
+        function selectDate(dateStr) {
+            bookingData.date = dateStr;
+            const dateObj = new Date(dateStr);
+            const displayDate = dateObj.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+            updateLiveSummary('time', displayDate);
+            updateButtons();
+            saveBookingState();
+        }
+
+        function selectCalendarDate(dateStr) {
+            console.log('Day selected:', dateStr);
+            try {
+                // Update selection visually in calendar
+                document.querySelectorAll('.calendar-day').forEach(el => el.classList.remove('selected'));
+                const target = Array.from(document.querySelectorAll('.calendar-day')).find(el => el.getAttribute('onclick')?.includes(dateStr));
+                if (target) target.classList.add('selected');
+                
+                // Update internal state first
+                if (typeof selectDate === 'function') {
+                    selectDate(dateStr);
+                } else {
+                    bookingData.date = dateStr;
+                    saveBookingState();
+                }
+                
+                // Show green feedback card
+                const resultsContainer = document.getElementById('manual-date-results');
+                if (resultsContainer) {
+                    const dObj = new Date(dateStr);
+                    const label = dObj.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+                    resultsContainer.innerHTML = `
+                        <div class="success-card fade-in-up" style="background: rgba(76, 175, 80, 0.08); border: 1px solid rgba(76, 175, 80, 0.3); border-radius: 20px; padding: 25px; text-align: center; margin-top: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                            <div style="width: 50px; height: 50px; background: #4CAF50; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);">
+                                <i class="fas fa-check" style="font-size: 1.5rem; color: #fff;"></i>
+                            </div>
+                            <h4 style="color: #4CAF50; margin: 0 0 8px; font-weight: 700; font-size: 1.2rem;">تأكيد اختيار الموعد</h4>
+                            <p style="color: #fff; font-size: 1.05rem; margin: 0; opacity: 0.9;">لقد قمتِ باختيار يوم <strong>${label}</strong></p>
+                        </div>
+                    `;
+                    resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            } catch (e) {
+                console.error('selectCalendarDate logic failed', e);
+            }
+        }
+
+        function formatTime(timeStr) {
+            if (!timeStr) return "";
+            try {
+                const [hours, minutes] = timeStr.split(':').map(Number);
+                const period = hours >= 12 ? 'م' : 'ص';
+                const h12 = hours % 12 || 12;
+                // If it's something like 17:00, just show '5 م'
+                // If it's 17:10, show '5:10 م'
+                const displayMinutes = minutes > 0 ? `:${minutes.toString().padStart(2, '0')}` : '';
+                return `${h12}${displayMinutes} ${period}`;
+            } catch (e) {
+                return timeStr;
+            }
+        }
+
+        function suggestDates() {
+            const doctor = allDoctors.find(d => parseInt(d.id) === parseInt(bookingData.doctor_id));
+            const detailedSchedule = document.getElementById('detailed-schedule');
+            if (!doctor || !detailedSchedule) return;
+
+            try {
+                const avail = JSON.parse(doctor.availability || '[]');
+                const branchAvail = avail.filter(a => parseInt(a.branch_id) === parseInt(bookingData.branch_id));
+                
+                document.getElementById('banner-doc-name').innerText = `جدول تواجد د. ${doctor.name}`;
+                document.getElementById('banner-doc-schedule').innerText = branchAvail.length ? 
+                    branchAvail.map(a => `${a.day}`).join(' | ') : 
+                    "لا توجد مواعيد مسجلة في هذا الفرع";
+                
+                if (branchAvail.length) {
+                    detailedSchedule.innerHTML = branchAvail.map(a => `
+                        <div class="schedule-card">
+                            <span class="day-name">${a.day}</span>
+                            <div class="time-range">
+                                <i class="far fa-clock"></i>
+                                <span>من <span class="time-tag">${formatTime(a.from)}</span></span>
+                                <span>إلى <span class="time-tag">${formatTime(a.to)}</span></span>
+                            </div>
+                        </div>
+                    `).join('');
+                    
+                    renderCalendar(branchAvail);
+                } else {
+                    detailedSchedule.innerHTML = '<p style="padding: 20px; text-align: center; color: #ff4d4d; grid-column: 1/-1;">لا توجد أيام عمل مسجلة لهذا الطبيب في هذا الفرع.</p>';
+                    renderCalendar([]); // Show empty calendar
+                }
+            } catch(e) { 
+                console.error(e); 
+            }
+        }
+
+        function selectDate(date) {
+            bookingData.date = date;
+            bookingData.time = "00:00"; // Default for backend
+            
+            const displayDate = new Date(date).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+            updateLiveSummary('time', displayDate);
+            updateButtons();
+        }
+
+        function handleDateChange() {
+            // Deprecated - replaced by visual calendar
+        }
+
+        function renderSummary() {
+            const branch = allBranches.find(b => parseInt(b.id) === parseInt(bookingData.branch_id));
+            const service = allServices.find(s => parseInt(s.id) === parseInt(bookingData.service_id));
+            const doctor = allDoctors.find(d => parseInt(d.id) === parseInt(bookingData.doctor_id));
+            const user = api.getUser() || { name: 'ضيفة بيلا فيتا', phone: '' };
+            bookingData.notes = document.getElementById('booking-notes').value;
+
+            let dateDisplay = "لم يتم التحديد";
+            if (bookingData.date) {
+                const dateObj = new Date(bookingData.date);
+                dateDisplay = dateObj.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+            }
+
+            const container = document.getElementById('booking-summary-card');
+            container.innerHTML = `
+                <div class="summary-row" style="padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <span class="label">المريضة:</span>
+                    <span class="value">${user.name}</span>
+                </div>
+                <div class="summary-row" style="padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <span class="label">الفرع:</span>
+                    <span class="value">${branch ? branch.name : ''}</span>
+                </div>
+                <div class="summary-row" style="padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <span class="label">الخدمة:</span>
+                    <span class="value">${service ? service.title : ''}</span>
+                </div>
+                <div class="summary-row" style="padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <span class="label">الطبيب:</span>
+                    <span class="value">د. ${doctor ? doctor.name : ''}</span>
+                </div>
+                <div class="summary-row" style="padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <span class="label">الموعد:</span>
+                    <span class="value">${dateDisplay}</span>
+                </div>
+                ${service ? `
+                <div class="summary-row" style="padding: 15px 0; margin-top: 10px;">
+                    <span class="label" style="color: var(--gold); font-weight: bold;">الإجمالي التقريبي:</span>
+                    <span class="value" style="color: var(--gold); font-size: 1.3rem;">${service.price || '--'} ج.م</span>
+                </div>` : ''}
+            `;
+        }
+
+        function restoreBookingState() {
+            const saved = localStorage.getItem('pending_booking');
+            if (!saved) return;
+
+            try {
+                const data = JSON.parse(saved);
+                bookingData = { ...bookingData, ...data };
+                console.log('Restored booking data:', bookingData);
+
+                // Re-select UI items logically
+                setTimeout(() => {
+                    if (bookingData.branch_id) {
+                        const branch = allBranches.find(b => parseInt(b.id) === parseInt(bookingData.branch_id));
+                        const el = document.querySelector(`#branches-list .option-card[data-id="${bookingData.branch_id}"]`);
+                        if (el) el.classList.add('selected');
+                        updateLiveSummary('branch', branch ? branch.name : 'لم يتم الاختيار');
+                    }
+                    if (bookingData.service_id) {
+                        const service = allServices.find(s => parseInt(s.id) === parseInt(bookingData.service_id));
+                        const el = document.querySelector(`#services-list .option-card[data-id="${bookingData.service_id}"]`);
+                        if (el) el.classList.add('selected');
+                        updateLiveSummary('service', service ? service.title : 'لم يتم الاختيار');
+                        updateLiveSummary('price', service && service.price ? `${service.price} ج.م` : 'سيتم التحديد في العيادة');
+                    }
+                    if (bookingData.doctor_id) {
+                        const doctor = allDoctors.find(d => parseInt(d.id) === parseInt(bookingData.doctor_id));
+                        const el = document.querySelector(`#doctors-list .option-card[data-id="${bookingData.doctor_id}"]`);
+                        if (el) el.classList.add('selected');
+                        updateLiveSummary('doctor', doctor ? `د. ${doctor.name}` : 'لم يتم الاختيار');
+                    }
+                    if (bookingData.date) {
+                        const dateObj = new Date(bookingData.date);
+                        const displayDate = dateObj.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+                        updateLiveSummary('time', displayDate);
+                        
+                        // Show confirmation ticket for date
+                        selectCalendarDate(bookingData.date);
+                    }
+                }, 200);
+
+                // Jump logic for logged-in users only after a refresh during booking
+                if (api.getUser() && localStorage.getItem('booking_current_step')) {
+                    const savedStep = parseInt(localStorage.getItem('booking_current_step'));
+                    if (savedStep > 1) {
+                        console.log(`Jumping to Step ${savedStep}...`);
+                        setTimeout(() => {
+                            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+                            
+                            // Initialize logic for current step
+                            if (savedStep >= 3) filterDoctors();
+                            if (savedStep >= 4) suggestDates();
+                            
+                            currentStep = savedStep;
+                            document.getElementById('step-' + savedStep).classList.add('active');
+                            updateProgress();
+                            updateButtons();
+                        }, 500);
+                    }
+                }
+            } catch (e) { console.error('Restoration failed', e); }
+        }
+
+        function nextStep() {
+            if (currentStep === 1 && !bookingData.branch_id) return alert('يرجى اختيار الفرع أولاً');
+            if (currentStep === 2 && !bookingData.service_id) return alert('يرجى اختيار الخدمة أولاً');
+            if (currentStep === 3 && !bookingData.doctor_id) return alert('يرجى اختيار الطبيب أولاً');
+            if (currentStep === 4) {
+                if (!bookingData.date) return alert('يرجى اختيار موعد متاح');
+                renderSummary();
+            }
+            saveBookingState();
+            
+            if (currentStep === totalSteps) {
+                submitBooking();
+                return;
+            }
+
+            if (currentStep === 1) {
+                // Moving from Branch (1) to Service (2)
+                // No special logic needed unless we want to reset services
+            }
+            if (currentStep === 2) {
+                // Moving from Service (2) to Doctor (3)
+                filterDoctors();
+            }
+            if (currentStep === 3) {
+                // Moving from Doctor (3) to Date (4)
+                suggestDates();
+            }
+
+            document.getElementById('step-' + currentStep).classList.remove('active');
+            currentStep++;
+            document.getElementById('step-' + currentStep).classList.add('active');
+            updateProgress();
+            updateButtons();
+            
+            // Premium smooth scroll to top of wizard
+            const wizardPos = document.querySelector('.booking-wizard').getBoundingClientRect().top + window.pageYOffset - 100;
+            window.scrollTo({ top: wizardPos, behavior: 'smooth' });
+        }
+
+        function updateProgress() {
+            const steps = document.querySelectorAll('.step-item');
+            steps.forEach(s => {
+                const stepIdx = parseInt(s.dataset.step);
+                s.classList.remove('active', 'completed');
+                if (stepIdx < currentStep) s.classList.add('completed');
+                if (stepIdx === currentStep) s.classList.add('active');
+            });
+        }
+
+        function prevStep() {
+            document.getElementById('step-' + currentStep).classList.remove('active');
+            currentStep--;
+            document.getElementById('step-' + currentStep).classList.add('active');
+            updateProgress();
+            updateButtons();
+
+            // Premium smooth scroll
+            const wizardPos = document.querySelector('.booking-wizard').getBoundingClientRect().top + window.pageYOffset - 100;
+            window.scrollTo({ top: wizardPos, behavior: 'smooth' });
+        }
+
+        function updateButtons() {
+            const nextBtn = document.getElementById('next-btn');
+            document.getElementById('prev-btn').disabled = currentStep === 1;
+            
+            let canAdvance = true;
+            if (currentStep === 1 && !bookingData.branch_id) canAdvance = false;
+            if (currentStep === 2 && !bookingData.service_id) canAdvance = false;
+            if (currentStep === 3 && !bookingData.doctor_id) canAdvance = false;
+            if (currentStep === 4 && !bookingData.date) canAdvance = false;
+
+            nextBtn.disabled = !canAdvance;
+            nextBtn.style.opacity = canAdvance ? '1' : '0.4';
+
+            nextBtn.innerHTML = currentStep === totalSteps ? 'تأكيد الحجز النهائي' : `التالي <i class="fas fa-chevron-left" style="margin-right: 8px;"></i>`;
+        }
+
+        function showAuthModal() {
+            localStorage.setItem('auth_redirect_source', 'booking');
+            document.getElementById('auth-modal').classList.add('active');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.remove('active');
+        }
+
+        async function submitBooking() {
+            const user = api.getUser();
+            if (!user) {
+                document.getElementById('auth-modal').classList.add('active');
+                return;
+            }
+
+            const loader = document.getElementById('premium-loader');
+            loader.style.display = 'flex';
+            loader.style.opacity = '1';
+
+            const res = await api.post('/bookings', { 
+                user_id: user.id,
+                branch_id: bookingData.branch_id,
+                service_id: bookingData.service_id,
+                doctor_id: bookingData.doctor_id,
+                date: bookingData.date,
+                time: bookingData.time,
+                notes: bookingData.notes
+            });
+
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+                
+                if (res.success || res.id) {
+                    const serial = res.serial_number || `BV-${new Date().getTime().toString().slice(-6)}`;
+                    document.getElementById('serial-display').innerText = serial;
+                    
+                    // Show Recap BEFORE clearing global data
+                    const branch = allBranches.find(b => parseInt(b.id) === parseInt(bookingData.branch_id));
+                    const service = allServices.find(s => parseInt(s.id) === parseInt(bookingData.service_id));
+                    const doctor = allDoctors.find(d => parseInt(d.id) === parseInt(bookingData.doctor_id));
+                    
+                    let dateDisplay = "غير محدد";
+                    if (bookingData.date) {
+                        const dObj = new Date(bookingData.date);
+                        dateDisplay = dObj.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+                    }
+
+                    document.getElementById('success-recap').innerHTML = `
+                        <div class="recap-item"><span class="recap-label"><i class="fas fa-hospital"></i> الفرع:</span><span class="recap-value">${branch ? branch.name : 'بيلا فيتا'}</span></div>
+                        <div class="recap-item"><span class="recap-label"><i class="fas fa-spa"></i> الخدمة:</span><span class="recap-value">${service ? service.title : ''}</span></div>
+                        <div class="recap-item"><span class="recap-label"><i class="fas fa-user-md"></i> الطبيب:</span><span class="recap-value">د. ${doctor ? doctor.name : ''}</span></div>
+                        <div class="recap-item"><span class="recap-label"><i class="far fa-calendar-check"></i> الموعد:</span><span class="recap-value">${dateDisplay}</span></div>
+                    `;
+
+                    // CLEAR State only after populating modal
+                    localStorage.removeItem('pending_booking');
+                    localStorage.removeItem('booking_current_step');
+                    localStorage.removeItem('auth_redirect_source');
+                    bookingData = {
+                        branch_id: null, service_id: null, doctor_id: null,
+                        date: null, time: null, notes: ""
+                    };
+
+                    const modal = document.getElementById('success-modal');
+                    modal.style.display = 'flex';
+                    setTimeout(() => {
+                        modal.classList.add('active');
+                        createConfetti();
+                    }, 10);
+                } else {
+                    alert('حدث خطأ أثناء الحجز، يرجى المحاولة لاحقاً');
+                }
+            }, 1200);
+        }
+
+        window.onload = async () => {
+            const settings = await api.get('/settings') || {};
+            if (settings.booking_hero_bg) {
+                const hero = document.getElementById('booking-hero');
+                if (hero) {
+                    hero.style.setProperty('--hero-bg', `url('${settings.booking_hero_bg}')`);
+                }
+            }
+            
+            // Render Footer
+            if (typeof renderFooter === 'function') await renderFooter(settings);
+            hideLoader();
+
+            loadOptions().then(() => {
+                const urlParams = new URLSearchParams(window.location.search);
+                const bId = urlParams.get('branch');
+                const sId = urlParams.get('service');
+                const dId = urlParams.get('doctor');
+
+                if (bId) {
+                    const el = document.querySelector(`#branches-list .option-card[data-id="${bId}"]`);
+                    if (el) selectOption('branch', bId, el);
+                }
+                if (sId) {
+                    const el = document.querySelector(`#services-list .option-card[data-id="${sId}"]`);
+                    if (el) selectOption('service', sId, el);
+                }
+                if (dId) {
+                    filterDoctors(); // Refresh list to ensure doctor exists in DOM
+                    const el = document.querySelector(`#doctors-list .option-card[data-id="${dId}"]`);
+                    if (el) selectOption('doctor', dId, el);
+                }
+
+                // Check for restored state from localStorage
+                restoreBookingState();
+
+                // If all critical info provided via URL params and NOT restoring, jump to scheduling
+                if (bId && sId && dId && !localStorage.getItem('pending_booking')) {
+                    setTimeout(() => {
+                        currentStep = 3;
+                        nextStep();
+                    }, 500);
+                }
+            });
+        };
+    </script>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 style="margin-bottom: 15px;">عيادات بيلا فيتا</h4>
+                <p>عيادات بيلا فيتا للتجميل والجلدية - أرقى الخدمات الطبية بأعلى معايير الجودة والرفاهية لضمان أفضل النتائج لعملائنا .</p>
+                <div id="footer-socials" style="margin-top: 15px;">
+                    <!-- Social icons loaded dynamically -->
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home" style="width: 20px;"></i> الرئيسية</a></li>
+                    <li><a href="services.html"><i class="fas fa-magic" style="width: 20px;"></i> خدماتنا</a></li>
+                    <li><a href="doctors.html"><i class="fas fa-user-md" style="width: 20px;"></i> الأطباء</a></li>
+                    <li><a href="offers.html"><i class="fas fa-percentage" style="width: 20px;"></i> العروض</a></li>
+                    <li><a href="booking.html"><i class="fas fa-calendar-check" style="width: 20px;"></i> احجز موعداً</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>روابط قانونية</h4>
+                <ul id="footer-legal-links">
+                    <!-- Legal links loaded dynamically -->
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>معلومات التواصل</h4>
+                <ul id="footer-contact-list">
+                    <!-- Contact info loaded dynamically -->
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2026 عيادات بيلا فيتا</p>
+            <p style="opacity: 0.6; font-size: 0.8rem;">عيادات بيلا فيتا للتجميل والجلدية - المنصورة ، مصر</p>
+        </div>
+    </footer>
+</body>
+</html>
+

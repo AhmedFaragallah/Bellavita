@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الشراء | Bella Vita Clinics</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <link rel="stylesheet" href="css/style.css?v=3.9">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #050505; /* Matching contact page */
+            --card-bg: rgba(20, 20, 20, 0.7); /* Identical to contact page */
+            --gold: #d4af37;
+            --gold-light: #f2d06b;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-muted: #888;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Page Background */
+        .page-bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            transition: background-image 1s ease-in-out;
+        }
+
+        .page-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.85) 100%);
+            backdrop-filter: blur(3px);
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: #fff;
+            font-family: 'Outfit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .checkout-container {
+            max-width: 1200px;
+            margin: 140px auto 40px;
+            padding: 0 20px;
+            display: grid !important;
+            grid-template-columns: 1fr 400px !important;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .cart-content-limited {
+            max-width: 850px;
+            width: 100%;
+            margin-right: 0;
+            margin-left: auto;
+        }
+
+        @media (max-width: 992px) {
+            .checkout-container {
+                grid-template-columns: 1fr !important;
+                margin-top: 120px;
+                gap: 30px;
+            }
+            .cart-content-limited {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .premium-cart-item {
+                grid-template-columns: 80px 1fr !important;
+                padding: 15px;
+                gap: 15px;
+            }
+            .item-actions {
+                grid-column: span 2;
+                flex-direction: row-reverse !important;
+                justify-content: space-between;
+                border: none !important;
+                padding: 15px 0 0 0 !important;
+                margin-top: 10px;
+                border-top: 1px solid rgba(255,255,255,0.05) !important;
+                width: 100%;
+            }
+            .item-price {
+                margin-bottom: 0;
+            }
+            .summary-card {
+                padding: 25px !important;
+            }
+            .checkout-container {
+                padding: 0 15px;
+            }
+            .recommend-carousel-wrapper {
+                padding: 10px 0; /* No space for absolute side buttons on small mobile */
+            }
+            .nav-btn {
+                display: none !important; /* Hide carousel buttons on mobile, rely on touch */
+            }
+            .recommend-grid {
+                padding-bottom: 25px;
+                gap: 15px;
+            }
+            .rec-item {
+                width: 170px;
+                flex: 0 0 170px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cart-header h1 {
+                font-size: 1.8rem;
+            }
+            .summary-card h3 {
+                font-size: 1.3rem;
+                margin-bottom: 25px;
+            }
+            .total-row {
+                font-size: 1.25rem;
+            }
+            .checkout-btn {
+                padding: 15px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Cart Section */
+        .cart-header {
+            margin-bottom: 40px;
+        }
+
+        .cart-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin: 0;
+        }
+
+        .gold-underline {
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            margin-top: 10px;
+        }
+
+        .cart-items-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .premium-cart-item {
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 25px;
+            display: grid;
+            grid-template-columns: 100px 1fr 120px;
+            align-items: center;
+            padding: 25px;
+            gap: 25px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            width: 100%;
+        }
+
+        .premium-cart-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+
+        /* Fix image class used in render function */
+        .cart-item-img, .item-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #222;
+        }
+
+        .item-details {
+            padding: 0 10px;
+        }
+
+        .item-details h4 {
+            margin: 0 0 8px 0;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .item-details p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .item-price {
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--gold);
+            white-space: nowrap;
+            margin-bottom: 15px;
+        }
+
+        .item-actions {
+            display: flex;
+            flex-direction: column; /* Vertical stack: Price above Trash */
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid rgba(255,255,255,0.05);
+            padding-right: 20px;
+            gap: 10px;
+        }
+        
+        [dir="rtl"] .item-actions {
+            border-right: none;
+            border-left: 1px solid rgba(255,255,255,0.05);
+            padding-right: 0;
+            padding-left: 20px;
+        }
+
+        .item-controls {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .qty-picker {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .qty-picker button {
+            background: none;
+            border: none;
+            color: #fff;
+            padding: 6px 14px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .qty-picker button:hover { background: rgba(255,255,255,0.1); }
+
+        .qty-picker span {
+            min-width: 35px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Trash Icon Styling */
+        .remove-btn-premium {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 77, 77, 0.1);
+            border: 1px solid rgba(255, 77, 77, 0.2);
+            color: #ff4d4d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .remove-btn-premium:hover {
+            background: #ff4d4d;
+            color: #fff;
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 15px rgba(255, 77, 77, 0.3);
+        }
+
+        .remove-btn-premium svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .checkout-items {
+            min-height: 400px;
+        }
+
+        /* Summary Sidebar */
+        .summary-sticky {
+            position: sticky;
+            top: 120px;
+            transition: var(--transition);
+        }
+
+        .summary-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            transition: var(--transition);
+        }
+
+        .checkout-summary {
+            position: sticky;
+            top: 120px;
+            z-index: 10;
+        }
+
+        .summary-card h3 {
+            font-size: 1.6rem;
+            color: var(--gold);
+            margin-bottom: 35px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.1);
+            padding-bottom: 15px;
+            margin-top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+        }
+
+        .summary-row.loyalty {
+            color: var(--gold);
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.08);
+            margin: 20px 0;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 30px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 18px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .checkout-btn:hover:not(:disabled) {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .checkout-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            opacity: 0.5;
+            font-size: 1.5rem;
+        }
+
+        .guarantee-badge {
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(212, 175, 55, 0.05);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.7);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .guarantee-badge i {
+            color: var(--gold);
+            font-size: 1.4rem;
+        }
+
+        /* Recommendations Section Redesign (Luxury Suggestions) */
+        .recommendations-section {
+            margin-top: 40px; 
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            border-radius: 25px;
+            padding: 20px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .recommendations-section h3 {
+            font-size: 1.6rem;
+            color: var(--gold);
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .recommendations-section h3 i {
+            font-size: 1.2rem;
+            filter: drop-shadow(0 0 5px var(--gold));
+        }
+
+        .recommend-carousel-wrapper {
+            position: relative;
+            padding: 10px 40px; /* Space for absolute buttons */
+        }
+
+        .recommend-grid {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 20px 0 40px;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            scroll-snap-type: x mandatory;
+            direction: rtl;
+        }
+
+        .recommend-grid::-webkit-scrollbar { display: none; }
+
+        .rec-item {
+            width: 200px;
+            flex: 0 0 200px;
+            background: rgba(20, 20, 20, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            border-radius: 18px;
+            padding: 12px;
+            text-align: center;
+            transition: 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+            scroll-snap-align: center;
+        }
+
+        .rec-item:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            background: rgba(30, 30, 30, 0.7);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .rec-item img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .rec-item h5 {
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .rec-item p {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 10px;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Independent Navigation Buttons */
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 35px;
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-size: 0.9rem;
+        }
+
+        .nav-btn.prev { right: 0; }
+        .nav-btn.next { left: 0; }
+
+        .nav-btn:hover {
+            background: var(--gold);
+            color: #000;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Coupon Active Badge */
+        .coupon-active-badge {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px dashed #4CAF50;
+            border-radius: 12px;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .coupon-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        .remove-coupon-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: #ff4d4d;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .remove-coupon-btn:hover {
+            background: #ff4d4d;
+            color: #fff;
+            transform: scale(1.1);
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.5s ease backwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .item-deleting {
+            animation: itemFadeOut 0.5s forwards;
+        }
+
+        @keyframes itemFadeOut {
+            to { opacity: 0; transform: translateX(-50px); filter: blur(10px); }
+        }
+
+        /* Auth Card */
+        .user-auth-card {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .user-auth-card img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+        }
+        /* Empty Cart Styling */
+        .empty-cart-container {
+            text-align: center;
+            padding: 100px 20px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 30px;
+            border: 1px dashed rgba(212,175,55,0.2);
+            margin: 40px 0;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .empty-cart-container i {
+            font-size: 5rem;
+            color: var(--gold);
+            margin-bottom: 25px;
+            opacity: 0.5;
+            display: block;
+        }
+
+        .empty-cart-container h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .empty-cart-container p {
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .qty-picker span {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 700;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-block;
+        }
+
+        .qty-updated {
+            transform: scale(1.3);
+            color: var(--gold);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Independent Navigation Buttons */
+    </style>
+</head>
+<body class="rtl">
+    <div class="page-bg-container" id="page-bg">
+        <div class="page-bg-overlay"></div>
+    </div>
+    <header>
+        <nav class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Bella Vita Logo" id="site-logo" onerror="this.src='https://via.placeholder.com/150x50?text=Bella+Vita'">
+                </a>
+            </div>
+
+            <div class="nav-actions-mobile" style="display: none; align-items: center; gap: 15px; order: 2;">
+                <!-- Cart stays visible on mobile -->
+                <div class="nav-cart-item">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </div>
+                <button class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">خدماتنا</a></li>
+                <li><a href="doctors.html">الأطباء</a></li>
+                <li><a href="articles.html">المقالات</a></li>
+                <li><a href="offers.html">العروض</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a href="booking.html" class="btn-primary" style="padding: 8px 15px;">احجز موعداً</a></li>
+                <li id="auth-nav-item">
+                    <a href="login.html" style="font-size: 0.9rem; opacity: 0.8;"><i class="fas fa-user-circle"></i> دخول</a>
+                </li>
+                <!-- Desktop Cart -->
+                <li class="nav-cart-item desktop-only" style="display: flex; align-items: center; margin-right: 20px;">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="checkout-container">
+        <div class="checkout-items">
+            <div id="auth-section"></div>
+
+            <div class="cart-content-limited">
+                <div class="cart-header">
+                    <h1>سلة المشتريات</h1>
+                    <div class="gold-underline"></div>
+                </div>
+                
+                <div id="order-items-details" class="cart-items-wrapper">
+                    <div class="loader-spinner" style="margin: 40px auto;"></div>
+                </div>
+
+                <!-- Recommendations Section -->
+                <div class="recommendations-section">
+                    <h3><i class="fas fa-sparkles"></i> عروض نوصي بها لكِ <i class="fas fa-sparkles"></i></h3>
+                    <div class="recommend-carousel-wrapper">
+                        <button class="nav-btn prev" onclick="scrollRec('prev')" aria-label="السابق"><i class="fas fa-chevron-right"></i></button>
+                        <button class="nav-btn next" onclick="scrollRec('next')" aria-label="التالي"><i class="fas fa-chevron-left"></i></button>
+                        <div id="recommended-grid" class="recommend-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="checkout-summary">
+            <div class="summary-card">
+                <h3>
+                    ملخص الطلب
+                    <span id="item-count-badge" style="font-size: 0.9rem; opacity: 0.6; font-weight: 400;">(0 عناصر)</span>
+                </h3>
+                
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>المجموع الفرعي</span>
+                        <span id="subtotal-display">0 ج.م</span>
+                    </div>
+                    
+                    <!-- Coupon Section -->
+                    <div class="coupon-section" style="margin: 20px 0; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 15px; border: 1px solid var(--glass-border);">
+                        <!-- Input State -->
+                        <div id="coupon-input-wrapper" style="display: flex; gap: 10px;">
+                            <input type="text" id="coupon-input" placeholder="كود الخصم" 
+                                style="flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); padding: 10px; border-radius: 10px; color: #fff; text-align: center;">
+                            <button onclick="applyCoupon()" class="checkout-btn" style="padding: 10px 20px; font-size: 0.9rem; width: auto; margin-top: 0;">تطبيق</button>
+                        </div>
+                        
+                        <!-- Success State (Hidden by default) -->
+                        <div id="coupon-applied-wrapper" style="display: none;">
+                            <div class="coupon-active-badge">
+                                <div class="coupon-info">
+                                    <i class="fas fa-ticket-alt"></i>
+                                    <span id="applied-code-text">CODEX</span>
+                                </div>
+                                <button onclick="removeCoupon()" class="remove-coupon-btn" title="إزالة الكود">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="coupon-message" style="font-size: 0.8rem; margin-top: 8px; text-align: center;"></div>
+                    </div>
+
+                    <div class="summary-row" id="discount-row" style="display: none; color: #4CAF50;">
+                        <span>خصم إضافي</span>
+                        <span id="discount-display">0 ج.م</span>
+                    </div>
+                </div>
+
+                <div class="summary-row loyalty">
+                    <span>النقاط المكتسبة</span>
+                    <span id="points-display"><i class="fas fa-circle"></i> 0 نقطة</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="total-row">
+                    <span>الإجمالي</span>
+                    <span id="total-display">0 ج.م</span>
+                </div>
+                
+                <!-- Terms Agreement Checkbox -->
+                <div style="margin: 20px 0; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+                    <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; color: #ccc; font-size: 0.85rem; line-height: 1.5;">
+                        <input type="checkbox" id="terms-checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: var(--gold);">
+                        <span>لقد قرأتُ وأوافق على <a href="terms.html" target="_blank" style="color: var(--gold); text-decoration: underline;">الشروط والأحكام</a> و <a href="refund.html" target="_blank" style="color: var(--gold); text-decoration: underline;">سياسة الاسترجاع والإلغاء</a> الخاصة ببيلا فيتا.</span>
+                    </label>
+                </div>
+
+                <button id="confirm-btn" class="checkout-btn" onclick="processPurchase()" disabled>
+                    إتمام عملية الشراء
+                </button>
+
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-apple-pay"></i>
+                </div>
+
+                <div class="guarantee-badge">
+                    <i class="fas fa-user-shield"></i>
+                    <div>
+                        نضمن لكِ أعلى معايير الجودة والاحترافية في كافة الخدمات الطبية والتجميلية المقدمة في بيلا فيتا. اهتمامنا بجمالكِ وخصوصيتكِ هو غايتنا الأولى.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Screen Overlay -->
+    <div id="success-screen" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:3000; overflow-y:auto; padding: 40px 20px;">
+        <div style="max-width: 500px; margin: 50px auto; background: #fff; color: #000; border-radius: 20px; overflow: hidden; text-align: center; padding-bottom: 30px;">
+             <div style="background: var(--gold); color: #000; padding: 40px 20px;">
+                 <i class="fas fa-check-circle" style="font-size: 4rem;"></i>
+                 <h2 style="margin: 15px 0 0 0;">تم الشراء بنجاح!</h2>
+             </div>
+             <div style="padding: 30px;">
+                 <p style="color: #666;">شكراً لك على ثقتك. تم حفظ العروض في حسابك وتخصيص نقاط الولاء لك.</p>
+                 <div id="receipts-container" style="margin: 20px 0;"></div>
+                 <button class="checkout-btn" style="margin-top: 20px; background: #000; color: #fff;" onclick="location.href='index.html'">العودة للرئيسية</button>
+             </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>عيادات بيلا فيتا</h4>
+                <p>عيادات بيلا فيتا للتجميل والجلدية - أرقى الخدمات الطبية بأعلى معايير الجودة والرفاهية لضمان أفضل النتائج لعملائنا .</p>
+                <div id="footer-socials" style="margin-top: 15px;">
+                    <!-- Social icons loaded dynamically -->
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home" style="width: 20px;"></i> الرئيسية</a></li>
+                    <li><a href="services.html"><i class="fas fa-magic" style="width: 20px;"></i> خدماتنا</a></li>
+                    <li><a href="doctors.html"><i class="fas fa-user-md" style="width: 20px;"></i> الأطباء</a></li>
+                    <li><a href="offers.html"><i class="fas fa-percentage" style="width: 20px;"></i> العروض</a></li>
+                    <li><a href="booking.html"><i class="fas fa-calendar-check" style="width: 20px;"></i> احجز موعداً</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>روابط قانونية</h4>
+                <ul id="footer-legal-links">
+                    <!-- Legal links loaded dynamically -->
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>معلومات التواصل</h4>
+                <ul id="footer-contact-list">
+                    <!-- Contact info loaded dynamically -->
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2026 عيادات بيلا فيتا</p>
+            <p style="opacity: 0.6; font-size: 0.8rem;">عيادات بيلا فيتا للتجميل والجلدية - المنصورة ، مصر</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js?v=3"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/premium-alerts.js"></script>
+    <script src="js/app.js?v=1.1"></script>
+    <script>
+        let globalSettings = {};
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                globalSettings = await api.get('/settings');
+            } catch(e) {
+                console.error("Failed to load settings", e);
+            }
+            initCheckout();
+        });
+
+        async function initCheckout() {
+            // Check for Paymob Pay results in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const isSuccess = urlParams.get('success');
+            const txnId = urlParams.get('id');
+
+            if (isSuccess === 'true' && txnId) {
+                CartManager.clearCart();
+                // We show a simplified success screen since the actual purchase list is on server
+                showSuccessScreen([{ transaction_id: txnId }]);
+                window.history.replaceState({}, document.title, window.location.pathname); // Clear URL params
+                return;
+            } else if (isSuccess === 'false') {
+                if (window.showPremiumAlert) {
+                    showPremiumAlert('فشل الدفع', 'عذراً، لم تكتمل عملية الدفع بنجاح. يرجى المحاولة مرة أخرى أو اختيار وسيلة أخرى.', 'error');
+                }
+                window.history.replaceState({}, document.title, window.location.pathname); // Clear URL params
+            }
+
+            const user = api.getUser();
+            const cart = CartManager.getCart();
+
+            if (cart.length === 0) {
+                renderEmptyCart();
+            } else {
+                // renderAuth(user); // Removed redundant user card
+                renderCartItems();
+                renderRecommendations();
+                updateSummary();
+            }
+            
+            // Apply Dynamic Background
+            if (globalSettings.checkout_hero_bg || globalSettings.checkout_hero) {
+                const bgUrl = globalSettings.checkout_hero_bg || globalSettings.checkout_hero;
+                document.getElementById('page-bg').style.backgroundImage = `url('${bgUrl}')`;
+            } else {
+                // Removed fallback per user request
+                document.getElementById('page-bg').style.backgroundImage = 'none';
+            }
+
+            // Render Footer
+            if (window.renderFooter) {
+                window.renderFooter(globalSettings);
+            }
+
+            document.getElementById('confirm-btn').disabled = false;
+        }
+
+        // function renderAuth(user) { ... } // Removed per user request
+
+        function renderCartItems() {
+            const list = document.getElementById('order-items-details');
+            const cart = CartManager.getCart();
+            
+            list.innerHTML = cart.map((item, index) => `
+                <div id="cart-item-${item.id}" class="premium-cart-item fade-in-up" style="animation-delay: ${index * 0.1}s">
+                    <img src="${item.image_url || 'https://via.placeholder.com/100'}" class="item-img">
+                    
+                    <div class="item-details">
+                        <h4>${item.title}</h4>
+                        <p style="color: rgba(255,255,255,0.5); font-size: 0.8rem; line-height: 1.4; margin-top: 5px;">
+                            ${item.description || item.subtitle || 'استمتعي بأرقى الخدمات التجميلية مع بيلا فيتا'}
+                        </p>
+                        
+                        <div class="item-controls">
+                            <div class="qty-picker">
+                                <button onclick="changeQty(${item.id}, -1)">-</button>
+                                <span>${item.quantity || 1}</span>
+                                <button onclick="changeQty(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="item-actions">
+                        <div class="item-price">${item.price.toLocaleString()} ج.م</div>
+                        <button class="remove-btn-premium" onclick="removeItem(${item.id})" title="إزالة من السلة">
+                            <svg viewBox="0 0 448 512"><path d="M135.2 17.7C140.6 6.8 151.7 0 163.8 0H284.2c12.1 0 23.2 6.8 28.6 17.7L320 32h96c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 96 0 81.7 0 64S14.3 32 32 32h96l7.2-14.3zM32 128H416V448c0 35.3-28.7 64-64 64H96c-35.3 0-64-28.7-64-64V128zm96 64c-8.8 0-16 7.2-16 16V400c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16V400c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16V400c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function renderRecommendations() {
+            try {
+                // Fetch only exclusive offers for this section
+                const offers = await api.get('/offers?is_exclusive=1');
+                const grid = document.getElementById('recommended-grid');
+                if(!offers || !offers.length) {
+                    document.querySelector('.recommendations-section').style.display = 'none';
+                    return;
+                }
+                
+                window.recommendationOffers = offers;
+
+                // Luxury Carousel Items - Capped at 6 for performance and clean UI
+                const displayOffers = offers.slice(0, 6);
+                grid.innerHTML = displayOffers.map(o => `
+                    <div class="rec-item">
+                        <img src="${o.image_url}" alt="${o.title}">
+                        <h5>${o.title}</h5>
+                        <p>${o.subtitle || o.description || 'لمسات سحرية تبرز جمالكِ وتمنحكِ الثقة التي تستحقينها.'}</p>
+                        <div style="color:var(--gold); font-size:1.4rem; font-weight: 800; margin-bottom: 20px;">${o.price.toLocaleString()} ج.م</div>
+                        <button onclick="addToCartFromRec(${o.id})" class="checkout-btn" style="padding:15px; font-size:1rem;">إضافة للسلة +</button>
+                    </div>
+                `).join('');
+                
+                // Show section if hidden
+                document.querySelector('.recommendations-section').style.display = 'block';
+            } catch(e) {}
+        }
+
+        function changeQty(id, delta) {
+            CartManager.updateQuantity(id, delta);
+            renderCartItems();
+            updateSummary();
+            
+            // Pulse animation for quantity
+            const itemEl = document.getElementById(`cart-item-${id}`);
+            if (itemEl) {
+                const qtySpan = itemEl.querySelector('.qty-picker span');
+                qtySpan.classList.add('qty-updated');
+                setTimeout(() => qtySpan.classList.remove('qty-updated'), 300);
+            }
+        }
+
+        function removeItem(id) {
+            const element = document.getElementById(`cart-item-${id}`);
+            if (element) {
+                element.classList.add('item-deleting');
+                setTimeout(() => {
+                    CartManager.removeFromCart(id);
+                    if (CartManager.getCart().length === 0) {
+                        renderEmptyCart();
+                    } else { 
+                        renderCartItems(); 
+                        updateSummary(); 
+                    }
+                }, 500);
+            } else {
+                CartManager.removeFromCart(id);
+                if (CartManager.getCart().length === 0) renderEmptyCart();
+                else { renderCartItems(); updateSummary(); }
+            }
+        }
+
+        function scrollRec(direction) {
+            const grid = document.getElementById('recommended-grid');
+            const firstItem = grid.querySelector('.rec-item');
+            if (!grid || !firstItem) return;
+            
+            const itemWidth = firstItem.offsetWidth + 20; // card + gap
+            
+            // In RTL, "next" (moving to left) means scrollLeft decreases (becomes more negative or goes to 0)
+            // A safer cross-browser way is to scroll by a relative amount
+            if (direction === 'next') {
+                grid.scrollLeft -= itemWidth;
+            } else {
+                grid.scrollLeft += itemWidth;
+            }
+        }
+
+        function addToCartFromRec(id) {
+            const offer = window.recommendationOffers.find(o => o.id === id);
+            if (offer) {
+                CartManager.addToCart(offer);
+                renderCartItems();
+                updateSummary();
+                
+                // Show a small toast or visual feedback
+                if (window.showPremiumAlert) {
+                    showPremiumAlert('تمت الإضافة', 'تمت إضافة العرض لسلة المشتريات', 'success');
+                }
+            }
+        }
+
+        let appliedCoupon = null;
+
+        async function applyCoupon() {
+            const input = document.getElementById('coupon-input');
+            const code = input.value.trim();
+            const msg = document.getElementById('coupon-message');
+            
+            if (!code) return;
+            
+            try {
+                const res = await api.post('/check-coupon', { code });
+                if (res.valid) {
+                    appliedCoupon = res.coupon;
+                    
+                    // Update UI State
+                    document.getElementById('coupon-input-wrapper').style.display = 'none';
+                    document.getElementById('coupon-applied-wrapper').style.display = 'block';
+                    document.getElementById('applied-code-text').innerText = `${code} (${res.coupon.discount_percent}%)`;
+                    
+                    msg.style.color = '#4CAF50';
+                    msg.innerText = `تم تطبيق الخصم بنجاح!`;
+                    updateSummary();
+                } else {
+                    appliedCoupon = null;
+                    msg.style.color = '#ff4d4d';
+                    msg.innerText = res.message || 'كود غير صحيح أو منتهي';
+                    updateSummary();
+                }
+            } catch(e) {
+                msg.style.color = '#ff4d4d';
+                msg.innerText = 'عذراً، حدث خطأ أثناء التحقق';
+            }
+        }
+
+        function removeCoupon() {
+            appliedCoupon = null;
+            document.getElementById('coupon-input').value = '';
+            document.getElementById('coupon-input-wrapper').style.display = 'flex';
+            document.getElementById('coupon-applied-wrapper').style.display = 'none';
+            document.getElementById('coupon-message').innerText = '';
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const subtotal = CartManager.getCartTotal();
+            const itemCount = CartManager.getItemCount();
+            let discountPercent = parseFloat(globalSettings.global_discount_percent) || 0;
+            
+            // Apply Coupon if exists
+            if (appliedCoupon) {
+                discountPercent += appliedCoupon.discount_percent;
+            }
+
+            const pointsPerEgp = parseFloat(globalSettings.loyalty_points_per_egp) || 0;
+            const discountAmount = subtotal * (discountPercent / 100);
+            const total = subtotal - discountAmount;
+            const points = Math.floor(total * pointsPerEgp);
+
+            document.getElementById('subtotal-display').innerText = subtotal.toLocaleString() + ' ج.م';
+            document.getElementById('total-display').innerText = total.toLocaleString() + ' ج.م';
+            document.getElementById('points-display').innerHTML = `<i class="fas fa-circle"></i> ${points} نقطة`;
+            document.getElementById('item-count-badge').innerText = `(${itemCount} عناصر)`;
+
+            if (discountPercent > 0) {
+                document.getElementById('discount-row').style.display = 'flex';
+                document.getElementById('discount-display').innerText = `- ${discountAmount.toLocaleString()} ج.م (${discountPercent}%)`;
+            } else {
+                document.getElementById('discount-row').style.display = 'none';
+            }
+        }
+
+        async function processPurchase() {
+            const user = api.getUser();
+            const cart = CartManager.getCart();
+            const btn = document.getElementById('confirm-btn');
+
+            if (!user) {
+                if (window.showPremiumConfirm) {
+                    showPremiumConfirm('مرحباً بك في بيلا فيتا', 'يرجى تسجيل الدخول لإتمام الشراء بأمان.', 'تسجيل الدخول', 'إلغاء')
+                    .then(agreed => { if (agreed) location.href = 'login.html?redirect=checkout.html'; });
+                } else {
+                    location.href = 'login.html?redirect=checkout.html';
+                }
+                return;
+            }
+
+            // Check for Terms Agreement
+            const termsBox = document.getElementById('terms-checkbox');
+            if (!termsBox || !termsBox.checked) {
+                if (window.showPremiumAlert) {
+                    showPremiumAlert('تذكير', 'يرجى الموافقة على الشروط والأحكام للمتابعة.', 'warning');
+                } else {
+                    alert('يرجى الموافقة على الشروط والأحكام للمتابعة.');
+                }
+                return;
+            }
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التحويل للدفع الآمن...';
+
+            // Items array for Paymob
+            const items = [];
+            cart.forEach(item => {
+                for(let i=0; i < (item.quantity || 1); i++) {
+                    items.push({ id: item.id, price: item.price, title: item.title });
+                }
+            });
+
+            // Billing Data (From user profile or defaults)
+            const nameParts = user.name ? user.name.split(' ') : ["Client", "User"];
+            const billing_data = {
+                first_name: nameParts[0] || "Client",
+                last_name: nameParts.slice(1).join(' ') || "User",
+                email: user.email || "guest@bellavita.com",
+                phone_number: user.phone || "01000000000"
+            };
+
+            try {
+                const res = await api.post('/paymob/initiate', { 
+                    user_id: user.id, 
+                    items: items, 
+                    billing_data: billing_data,
+                    coupon_code: appliedCoupon ? appliedCoupon.code : null
+                });
+
+                if (res.success && res.iframe_url) {
+                    // Store cart temporary to clear later if needed (or backend handles it)
+                    // Redirect to Paymob Iframe
+                    location.href = res.iframe_url;
+                } else {
+                    alert('خطأ: ' + (res.error || 'فشل في الاتصال ببوابة الدفع'));
+                    btn.disabled = false;
+                    btn.innerText = 'إتمام عملية الشراء';
+                }
+            } catch (e) {
+                btn.disabled = false;
+                btn.innerText = 'إتمام عملية الشراء';
+                console.error("Paymob Error:", e);
+                alert('عذراً، حدث خطأ أثناء الاتصال ببوابة الدفع. يرجى المحاولة لاحقاً.');
+            }
+        }
+
+        function showSuccessScreen(purchases) {
+            const screen = document.getElementById('success-screen');
+            const container = document.getElementById('receipts-container');
+            container.innerHTML = purchases.map(p => `
+                <div style="background:#f9f9f9; padding:15px; border-radius:12px; margin-bottom:10px; border:1px solid #eee">
+                    <span style="font-size:0.8rem; color:#888">رقم العملية:</span><br>
+                    <strong style="font-family:monospace; font-size:1.1rem">${p.transaction_id}</strong>
+                </div>
+            `).join('');
+            screen.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            if (window.confetti) confetti();
+        }
+
+        function renderEmptyCart() {
+            const mainContent = document.querySelector('.checkout-grid');
+            const cartSection = document.querySelector('.checkout-items');
+            const summarySection = document.querySelector('.checkout-summary');
+            
+            // Hide summary and recommendations if cart is empty
+            if (summarySection) summarySection.style.display = 'none';
+            document.querySelector('.recommendations-section').style.display = 'none';
+            
+            cartSection.style.gridColumn = '1 / -1'; // Span full width
+            cartSection.innerHTML = `
+                <div class="empty-cart-container">
+                    <i class="fas fa-shopping-basket"></i>
+                    <h3>سلة المشتريات فارغة</h3>
+                    <p>يبدو أنك لم تضف أي عروض تجميلية لسلتك بعد. اكتشف عروضنا الحصرية الآن!</p>
+                    <button class="checkout-btn" style="max-width:300px; margin: 0 auto;" onclick="location.href='offers.html'">اكتشف العروض</button>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

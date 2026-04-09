@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Vita Clinics | عيادات بيلا فيتا للتجميل والجلدية </title>
+    <meta name="description" content="عيادة بيلا فيتا للتجميل والجلدية بالمنصورة - دكتور وليد. ليزر إزالة الشعر، تخسيس ونحت القوام، وأحدث خدمات العناية بالبشرة بأعلى جودة وفخامة.">
+    <meta name="keywords" content="المنصورة, دكتور وليد, عيادة تجميل, ليزر, تخسيس, جلدية, بيلا فيتا, Mansoura, Skin care, Laser, تجميل المنصورة, تنظيف بشرة, هيدرافيشال, بوتوكس, فيلر, حب الشباب, تساقط الشعر, مركز تجميل">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bellavitaclin.com/">
+    <meta property="og:title" content="Bella Vita | عيادة بيلا فيتا للتجميل والجلدية بالمنصورة">
+    <meta property="og:description" content="عيادة بيلا فيتا للتجميل والجلدية بالمنصورة - دكتور وليد. ليزر إزالة الشعر، تخسيس ونحت القوام، وأحدث خدمات العناية بالبشرة.">
+    <meta property="og:image" content="https://bellavitaclin.com/assets/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://bellavitaclin.com/">
+    <meta property="twitter:title" content="Bella Vita | عيادة بيلا فيتا للتجميل والجلدية">
+    <meta property="twitter:description" content="عيادة بيلا فيتا للتجميل والجلدية بالمنصورة - دكتور وليد. ليزر إزالة الشعر وتخسيس القوام.">
+    <meta property="twitter:image" content="https://bellavitaclin.com/assets/logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Bella Vita Clinics",
+        "url": "https://bellavitaclin.com/"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "MedicalClinic",
+        "name": "عيادة بيلا فيتا - Bella Vita Clinics",
+        "alternateName": "عيادة دكتور وليد للتجميل",
+        "image": "https://bellavitaclin.com/assets/logo.png",
+        "url": "https://bellavitaclin.com/",
+        "telephone": "+201000000000",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "المنصورة",
+          "addressLocality": "المنصورة",
+          "addressCountry": "EG"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+          ],
+          "opens": "10:00",
+          "closes": "22:00"
+        }
+      }
+    ]
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=3.9">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="rtl">
+    <!-- Gold Spinner Loader -->
+    <div id="premium-loader">
+        <div class="loader-spinner"></div>
+    </div>
+    <style>
+        /* Testimonials Marquee */
+        .testimonials-outer {
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+            padding: 20px 0;
+            min-height: 450px;
+            display: block !important;
+        }
+        .testimonials-grid {
+            display: flex;
+            gap: 50px;
+            width: max-content;
+            animation: marquee-infinite-lux 60s linear infinite !important;
+            padding: 40px 0;
+            will-change: transform;
+        }
+        .testimonials-outer:hover .testimonials-grid {
+            animation-play-state: paused !important;
+        }
+        @keyframes marquee-infinite-lux {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-33.333%); }
+        }
+        .testimonial-item {
+            min-width: 480px;
+            flex-shrink: 0;
+            padding: 20px;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .glass-card {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .glass-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.6),
+                0 0 20px rgba(212, 175, 55, 0.15);
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+        .testimonial-card {
+            background: rgba(15, 15, 15, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: right;
+            position: relative;
+            transition: all 0.5s ease;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .testimonial-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-5px);
+            background: rgba(20, 20, 20, 0.85);
+        }
+        .testimonial-card::before {
+            content: '\f10e';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 80px;
+            color: rgba(212, 175, 55, 0.05);
+            pointer-events: none;
+        }
+        .tier-badge {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 5;
+        }
+        .tier-silver { background: linear-gradient(135deg, #bdc3c7, #2c3e50); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+        .tier-gold { background: linear-gradient(135deg, #d4af37, #8b6b00); color: #fff; border: 1px solid rgba(212,175,55,0.4); }
+        .tier-diamond { background: linear-gradient(135deg, #b9f2ff, #2980b9); color: #fff; border: 1px solid rgba(185,242,255,0.4); }
+        
+        .avatar-glow {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(45deg, #d4af37, transparent, #d4af37);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            margin-bottom: 20px;
+            animation: breathe 4s ease-in-out infinite;
+        }
+        .avatar-glow img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #000;
+        }
+        .stars-container {
+            display: flex;
+            gap: 4px;
+            margin-top: auto;
+            color: #d4af37;
+            font-size: 0.85rem;
+        }
+        .quote-icon-small { 
+            font-size: 1.5rem; 
+            color: #d4af37; 
+            opacity: 0.3; 
+            margin-bottom: 5px; 
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .testimonial-card:hover .quote-icon-small {
+            transform: scale(1.2) rotate(-10deg);
+            opacity: 0.6;
+        }
+        /* Reveal Failsafe: Ensure content is visible even if JS fails */
+        .section, .reveal {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .section.active, .reveal.active {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+        .lux-bg-pattern {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(circle at 2px 2px, rgba(212, 175, 55, 0.15) 1px, transparent 0);
+            background-size: 40px 40px;
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+    <header>
+        <nav class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Bella Vita Logo" id="site-logo" loading="lazy" onerror="this.src='https://via.placeholder.com/150x50?text=Bella+Vita'">
+                </a>
+            </div>
+            
+            <div class="nav-actions-mobile" style="display: none; align-items: center; gap: 15px; order: 2;">
+                <!-- Cart stays visible on mobile -->
+                <div class="nav-cart-item">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </div>
+                <button class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">خدماتنا</a></li>
+                <li><a href="doctors.html">الأطباء</a></li>
+                <li><a href="articles.html">المقالات</a></li>
+                <li><a href="offers.html">العروض</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a href="booking.html" class="btn-primary" style="padding: 8px 20px;">احجز موعداً</a></li>
+                <li id="auth-nav-item">
+                    <a href="login.html" style="font-size: 0.9rem; opacity: 0.8;"><i class="fas fa-user-circle"></i> دخول</a>
+                </li>
+                <!-- Desktop Cart -->
+                <li class="nav-cart-item desktop-only" style="display: flex; align-items: center; margin-right: 20px;">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero reveal">
+            <!-- Dynamic Video Background -->
+            <div class="video-container">
+                <video autoplay muted loop playsinline preload="metadata" id="hero-video" poster="assets/hero_bg.png">
+                    <!-- Default Fallback Source -->
+                    <source src="assets/hero_video.mp4.mp4" type="video/mp4">
+                    <source src="assets/hero_video.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+            </div>
+            
+            <div class="hero-content">
+                <h1>رعاية ملكية لجمالك</h1>
+                <p>عيادة بيلا فيتا للتجميل والجلدية - حيث تلتقي الخبرة الطبية بالفن والجمال في تجربة فاخرة لا مثيل لها.</p>
+                <div class="hero-btns">
+                    <a href="booking.html" class="btn-primary">احجز موعدك الآن</a>
+                    <a href="services.html" class="btn-primary" style="background: transparent; margin-right: 15px; border: 1px solid var(--gold); color: var(--gold);">اكتشف خدماتنا</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+                <span class="scroll-text">اكتشف عالمنا</span>
+            </div>
+        </section>
+
+        <!-- Featured Services -->
+        <section class="section reveal" id="services">
+            <div class="section-header reveal" style="margin-bottom: 50px;">
+                <h2 class="section-title">خدماتنا المتميزة</h2>
+                <span class="header-line"></span>
+            </div>
+            
+            <div class="carousel-wrapper reveal">
+                <div class="carousel-nav prev" onclick="scrollCarousel('featured-services', 'prev')"><i class="fas fa-chevron-right"></i></div>
+                <div class="carousel-nav next" onclick="scrollCarousel('featured-services', 'next')"><i class="fas fa-chevron-left"></i></div>
+                <div class="carousel-container" id="featured-services">
+                    <!-- Data loaded dynamically -->
+                    <p style="text-align: center; color: var(--gold); padding: 40px; width: 100%;">جاري تحميل الخدمات...</p>
+                </div>
+                <div class="scroll-indicator-dots" id="services-indicator"></div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;" class="reveal">
+                <a href="services.html" class="btn-primary" style="padding: 15px 40px; border-radius: 8px;">اكتشف جميع الخدمات</a>
+            </div>
+        </section>
+        
+        <!-- Bella Vita Vision (Vertical Videos) -->
+        <section class="section reveal" id="bella-moments-section" style="padding-top: 0;">
+            <div class="section-header" style="margin-bottom: 50px;">
+                <h2 class="section-title">رؤية بيلا فيتا</h2>
+                <span class="header-line"></span>
+                <p style="text-align: center; color: var(--text-dim); margin-top: 15px;">تعرفي أكثر على خدماتنا المتميزة وخبرات أطبائنا في فيديوهات قصيرة</p>
+            </div>
+
+            <div class="reels-container-wrapper">
+                <button class="reel-nav prev" onclick="scrollCarousel('reels-container', 'prev')"><i class="fas fa-chevron-right"></i></button>
+                <button class="reel-nav next" onclick="scrollCarousel('reels-container', 'next')"><i class="fas fa-chevron-left"></i></button>
+                
+                <div class="reels-container" id="reels-container">
+                    <!-- Reels loaded dynamically -->
+                </div>
+
+                <div id="reels-indicator" class="carousel-dots" style="margin-top: 25px;">
+                    <!-- Indicator dots loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Modal Holder -->
+        <div id="video-modal" onclick="if(event.target === this) closeVideoModal()">
+            <button class="close-modal-btn" onclick="closeVideoModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-content-video">
+                <video id="modal-video-player" controls autoplay playsinline controlsList="nodownload" oncontextmenu="return false;"></video>
+            </div>
+        </div>
+
+        <!-- Why Choose Us -->
+        <section class="section reveal" style="background: linear-gradient(to bottom, var(--primary-bg), var(--secondary-bg));">
+            <div class="section-header reveal" style="margin-bottom: 60px;">
+                <h2 class="section-title">لماذا تختار بيلا فيتا؟</h2>
+                <span class="header-line"></span>
+            </div>
+            
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto;">
+                <div class="why-card reveal">
+                    <div class="why-icon-box">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>فريق طبي محترف</h3>
+                    <p>أطباء متخصصون ذوو خبرة واسعة في مجال التجميل والجلدية يضمنون لكِ أدق النتائج وأفضل رعاية طبية.</p>
+                </div>
+                
+                <div class="why-card reveal" style="transition-delay: 0.15s">
+                    <div class="why-icon-box">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3>أحدث التقنيات</h3>
+                    <p>نستخدم أحدث الأجهزة والمعدات الطبية العالمية لضمان تجربة آمنة، فعالة، ونتائج تعيد لكِ رونق جمالكِ.</p>
+                </div>
+                
+                <div class="why-card reveal" style="transition-delay: 0.3s">
+                    <div class="why-icon-box">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>تجربة فاخرة</h3>
+                    <p>بيئة هادئة ومريحة مصممة بعناية فائقة لتتألقي بجمالكِ وتستمتعي بالرفاهية الكاملة أثناء رحلتكِ معنا.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section reveal" style="position: relative; overflow: hidden; padding-bottom: 80px; padding-top: 80px;">
+            <div class="lux-bg-pattern"></div>
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%); z-index: 0; pointer-events: none;"></div>
+            <div class="section-header" style="margin-bottom: 50px; position: relative; z-index: 1;">
+                <h2 class="section-title">آراء عملائنا</h2>
+                <span class="header-line"></span>
+                <p style="color: var(--gold); font-size: 0.9rem; margin-top: 10px; letter-spacing: 2px;">ثقة عملائنا هي سر نجاحنا</p>
+            </div>
+            
+            <div class="testimonials-outer" style="z-index: 1; direction: ltr !important;" id="marquee-wrapper">
+                <div class="testimonials-grid" id="testimonials-container">
+                    <!-- Cards will be rendered here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>عيادات بيلا فيتا</h4>
+                <p>عيادات بيلا فيتا للتجميل والجلدية - أرقى الخدمات الطبية بأعلى معايير الجودة والرفاهية لضمان أفضل النتائج لعملائنا .</p>
+                <div id="footer-socials" style="margin-top: 15px;">
+                    <!-- Social icons loaded dynamically -->
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home" style="width: 20px;"></i> الرئيسية</a></li>
+                    <li><a href="services.html"><i class="fas fa-magic" style="width: 20px;"></i> خدماتنا</a></li>
+                    <li><a href="doctors.html"><i class="fas fa-user-md" style="width: 20px;"></i> الأطباء</a></li>
+                    <li><a href="offers.html"><i class="fas fa-percentage" style="width: 20px;"></i> العروض</a></li>
+                    <li><a href="booking.html"><i class="fas fa-calendar-check" style="width: 20px;"></i> احجز موعداً</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>روابط قانونية</h4>
+                <ul id="footer-legal-links">
+                    <!-- Legal links loaded dynamically -->
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>معلومات التواصل</h4>
+                <ul id="footer-contact-list">
+                    <!-- Contact info loaded dynamically -->
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2026 عيادات بيلا فيتا</p>
+            <p style="opacity: 0.6; font-size: 0.8rem;">عيادات بيلا فيتا للتجميل والجلدية - المنصورة ، مصر</p>
+        </div>
+    </footer>
+    
+    <!-- Service Details Modal -->
+    <div id="service-details-modal" onclick="if(event.target === this) closeServiceModal()">
+        <div class="service-modal-card">
+            <button class="modal-close-btn" onclick="closeServiceModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-banner">
+                <img id="modal-service-img" src="" alt="">
+            </div>
+            <div class="modal-body" style="padding: 30px; text-align: right;">
+                <span class="modal-subtitle" id="modal-service-category" style="color: var(--gold); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; opacity: 0.6;">تفاصيل الخدمة</span>
+                <h2 id="modal-service-title" style="font-size: 2.2rem; margin: 10px 0 20px; line-height: 1.2;"></h2>
+                <p id="modal-service-desc" class="modal-description" style="font-size: 1.05rem; line-height: 1.8; color: rgba(255,255,255,0.8); margin-bottom: 30px;"></p>
+                
+                <div id="modal-benefits-section">
+                    <div class="modal-benefits-title">
+                        <i class="fas fa-gem" style="color: var(--gold);"></i>
+                        <span>مميزات الخدمة والنتائج المتوقعة</span>
+                    </div>
+                    <ul id="modal-benefits-list" class="modal-benefits-list"></ul>
+                </div>
+                
+                <div class="modal-footer">
+                    <a id="modal-book-btn" href="#" class="btn-primary" style="flex: 2; text-align: center; border-radius: 12px; padding: 12px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <span>حجز موعد الآن</span>
+                        <i class="fas fa-calendar-check"></i>
+                    </a>
+                    <button class="btn-outline-gold" onclick="closeServiceModal()" style="flex: 1;">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js?v=3"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js?v=1.1"></script>
+    <script>
+        // Failsafe to remove premium loader if JS fails to load
+        setTimeout(() => {
+            const loader = document.getElementById('premium-loader');
+            if (loader && loader.style.display !== 'none') {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 600);
+            }
+        }, 4000); 
+    </script>
+    <script>
+        async function loadFeaturedServices() {
+            // Fetch settings for dynamic background/video
+            const settings = await api.get('/settings') || {};
+            const hero = document.querySelector('.hero');
+            const video = document.getElementById('hero-video');
+            
+            // Handle Video from settings
+            if (settings.hero_video && video) {
+                video.src = settings.hero_video;
+                video.load();
+                video.play().catch(e => console.warn("Autoplay blocked:", e));
+            } else if (!settings.hero_video && video && video.querySelector('source')) {
+                // Keep default source and try to play
+                video.load();
+                video.play().catch(e => console.warn("Default video blocked:", e));
+            } else if (settings.hero_bg && hero) {
+                // Fallback to image if no video from settings and no default video
+                hero.style.backgroundImage = `url('${settings.hero_bg}')`;
+                hero.style.backgroundSize = 'cover';
+                hero.style.backgroundPosition = 'center';
+                if (video) video.style.display = 'none';
+            }
+
+            const services = await api.get('/services');
+            window.allServicesData = services; // Store globally for modal
+            const grid = document.getElementById('featured-services');
+            const indicator = document.getElementById('services-indicator');
+            if (services && services.length > 0) {
+                grid.innerHTML = services.map((s, idx) => `
+                    <div class="card glass-card" style="min-width: 300px;">
+                        <div class="voucher-img-container" style="height: 200px; overflow: hidden;">
+                            <img src="${s.image_url || 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=800'}" class="voucher-img" alt="${s.title}">
+                        </div>
+                        <div class="card-content">
+                            <h3>${s.title}</h3>
+                            <p dir="auto">${s.description || ''}</p>
+                            <div class="card-actions">
+                                <a href="booking.html?service=${s.id}" class="btn-primary" style="flex: 1.5;">حجز الآن</a>
+                                <button onclick="showServiceDetail(${s.id})" class="btn-outline-gold" style="flex: 1;">المزيد</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Add dots
+                indicator.innerHTML = services.map((_, i) => `<div class="scroll-dot ${i === 0 ? 'active' : ''}"></div>`).join('');
+                
+                // Init Interactivity
+                initCarousel('featured-services', 'services-indicator');
+            }
+            
+            loadBellaMoments();
+
+            if (settings) {
+                await renderFooter(settings);
+            }
+
+            // Faster Loader: hide after 1.5s timeout or when DOM content is loaded
+            const hideLoader = () => {
+                const loader = document.getElementById('premium-loader');
+                if (loader && loader.style.display !== 'none') {
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.style.display = 'none', 800);
+                }
+            };
+            
+            // Set a failsafe timeout of 2 seconds
+            setTimeout(hideLoader, 2000);
+            
+            // Also hide on window load for completeness
+            window.addEventListener('load', hideLoader);
+        }
+
+        /**
+         * Service Details Modal Logic
+         */
+        function showServiceDetail(id) {
+            if (!window.allServicesData) return;
+            const service = window.allServicesData.find(s => s.id === id);
+            if (!service) return;
+
+            const modal = document.getElementById('service-details-modal');
+            document.getElementById('modal-service-img').src = service.image_url || 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=800';
+            document.getElementById('modal-service-title').innerText = service.title;
+            
+            // Format Description with headers and line breaks
+            document.getElementById('modal-service-desc').innerHTML = formatServiceDescription(service.description);
+            
+            document.getElementById('modal-book-btn').href = `booking.html?service=${service.id}`;
+
+            const benefitsList = document.getElementById('modal-benefits-list');
+            const benefitsSection = document.getElementById('modal-benefits-section');
+            
+            if (service.benefits && service.benefits.trim() !== "") {
+                benefitsSection.style.display = 'block';
+                const benefits = service.benefits.split('،');
+                benefitsList.innerHTML = benefits.map(b => `<li><i class="fas fa-check-circle" style="color: var(--gold); font-size: 0.8rem;"></i> ${b.trim()}</li>`).join('');
+            } else {
+                benefitsSection.style.display = 'none';
+            }
+
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function formatServiceDescription(text) {
+            if (!text) return '';
+            
+            // Basic formatting: replace newlines
+            let formatted = text.replace(/\n/g, '<br>');
+            
+            // Detect Section Headers (English & Arabic)
+            const headers = [
+                "Benefits:", "How it works:", "Considerations:", "Risks / Side Effects:", "Aftercare Tips:", "Overview",
+                "المميزات:", "كيفية العمل:", "ملاحظات هامة:", "المخاطر:", "نصائح بعد الجلسة:", "نصائح:", "النتائج:", "نظرة عامة:"
+            ];
+            
+            headers.forEach(h => {
+                const regex = new RegExp(`(${h})`, 'gi');
+                formatted = formatted.replace(regex, `<span class="desc-header" style="display: block; color: var(--gold); font-weight: 700; margin-top: 20px; margin-bottom: 10px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">$1</span>`);
+            });
+            
+            return formatted;
+        }
+
+        function closeServiceModal() {
+            const modal = document.getElementById('service-details-modal');
+            if (!modal) return;
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.body.style.overflow = ''; 
+            }, 400);
+        }
+
+        async function loadBellaMoments() {
+            const videos = await api.get('/videos');
+            const container = document.getElementById('reels-container');
+            if (!videos || videos.length === 0) {
+                document.getElementById('bella-moments-section').style.display = 'none';
+                return;
+            }
+
+            container.innerHTML = videos.map(v => `
+                <div class="reel-card glass-card">
+                    <video src="${v.video_url}" loop muted playsinline class="reel-video" oncontextmenu="return false;"></video>
+                    <div class="reel-overlay">
+                        <div class="reel-play-btn"><i class="fas fa-play"></i></div>
+                        <h4 class="reel-title">${v.title || ''}</h4>
+                    </div>
+                </div>
+            `).join('');
+
+            // Add dots
+            const indicator = document.getElementById('reels-indicator');
+            if (indicator) {
+                indicator.innerHTML = videos.map((_, i) => `<div class="scroll-dot ${i === 0 ? 'active' : ''}"></div>`).join('');
+            }
+
+            // Add hover / click / scroll-to-play logic
+            const cards = document.querySelectorAll('.reel-card');
+            
+            // Init Scroll Snap sync with dots
+            initCarousel('reels-container', 'reels-indicator');
+
+            // Intersection Observer for mobile auto-play on scroll
+            const observerOptions = {
+                threshold: 0.6, // Play when 60% visible
+                rootMargin: '0px'
+            };
+
+            const reelObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const video = entry.target.querySelector('video');
+                    if (entry.isIntersecting) {
+                        video.play().catch(() => {}); // Catch play-prevention errors
+                    } else {
+                        video.pause();
+                    }
+                });
+            }, observerOptions);
+
+            cards.forEach((card) => {
+                const video = card.querySelector('video');
+                
+                // Desktop Hover
+                card.addEventListener('mouseenter', () => video.play());
+                card.addEventListener('mouseleave', () => {
+                    video.pause();
+                    video.currentTime = 0;
+                });
+                
+                // Observer for Mobile
+                reelObserver.observe(card);
+                
+                // Click to open modal with sound
+                card.addEventListener('click', () => {
+                    const videoUrl = video.getAttribute('src');
+                    openVideoModal(videoUrl);
+                });
+            });
+        }
+
+        let escListener = null;
+
+        function openVideoModal(url) {
+            const modal = document.getElementById('video-modal');
+            const player = document.getElementById('modal-video-player');
+            player.src = url;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Lock scroll
+            
+            // Add Esc listener
+            escListener = (e) => {
+                if (e.key === 'Escape') {
+                    closeVideoModal();
+                }
+            };
+            window.addEventListener('keydown', escListener);
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('video-modal');
+            const player = document.getElementById('modal-video-player');
+            player.pause();
+            player.src = "";
+            modal.style.display = 'none';
+            document.body.style.overflow = ''; // Unlock scroll
+            
+            // Remove Esc listener
+            if (escListener) {
+                window.removeEventListener('keydown', escListener);
+                escListener = null;
+            }
+        }
+
+        function scrollReels(direction) {
+            const container = document.getElementById('reels-container');
+            const scrollAmount = 360; // Card width + gap
+            if (direction === 'prev') {
+                container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            } else {
+                container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            }
+        }
+        async function loadTestimonialsULTRA() {
+            const container = document.getElementById('testimonials-container');
+            if (!container) return;
+            try {
+                const reviews = await api.get('/public/reviews?cb=' + Date.now());
+                if (!reviews || reviews.length === 0) {
+                    container.innerHTML = `<div class="testimonial-item" style="min-width: 100%;"><div class="testimonial-card">قريباً.. آراء عملائنا المميزين</div></div>`;
+                    return;
+                }
+                let baseList = [...reviews];
+                while (baseList.length < 15) baseList = [...baseList, ...reviews];
+                const fullList = [...baseList, ...baseList, ...baseList];
+                container.innerHTML = fullList.map((r) => {
+                    let tier = { name: 'فضي', class: 'tier-silver', icon: 'fa-medal' };
+                    const points = r.total_points || 0;
+                    if (points >= 1500) tier = { name: 'ماسي', class: 'tier-diamond', icon: 'fa-crown' };
+                    else if (points >= 500) tier = { name: 'ذهبي', class: 'tier-gold', icon: 'fa-star' };
+                    const rating = parseInt(r.rating) || 5;
+                    let starsHtml = '';
+                    for(let i=1; i<=5; i++) starsHtml += `<i class="${i <= rating ? 'fas' : 'far'} fa-star"></i>`;
+                    let avatar = r.avatar_url;
+                    const name = (r.user_name || '').toLowerCase();
+                    const maleKeywords = ['ahmed', 'mohamed', 'ali', 'farag', 'omar', 'hassan', 'abdel'];
+                    const isMale = r.gender === 'male' || maleKeywords.some(k => name.includes(k));
+                    if (!avatar || avatar === 'null' || avatar === '') {
+                        avatar = null; // No default image for clients, use icon-based approach below
+                    }
+                    return `
+                        <div class="testimonial-item" style="direction: rtl !important;">
+                            <div class="testimonial-card">
+                                <div class="tier-badge ${tier.class}"><i class="fas ${tier.icon}"></i> <span>${tier.name}</span></div>
+                                <div class="avatar-glow">${avatar ? `<img src="${avatar}" alt="${r.user_name}">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border-radius: 50%;"><i class="fas fa-user-circle" style="font-size: 2.2rem; color: var(--gold);"></i></div>`}</div>
+                                <i class="fas fa-quote-right quote-icon-small"></i>
+                                <p style="font-size: 1.1rem; line-height: 1.7; color: rgba(255,255,255,0.9); margin: 15px 0; font-weight: 300; height: 3.4em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">"${r.comment}"</p>
+                                <div class="stars-container">${starsHtml}</div>
+                                <h4 style="margin-top: 10px; font-size: 1.25rem; color: #fff; font-weight: 600;">${r.user_name}</h4>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) { console.error("Testimonials error:", err); }
+        }
+
+        window.addEventListener('load', () => {
+            loadFeaturedServices();
+            loadTestimonialsULTRA();
+        });
+    </script>
+</body>
+</html>

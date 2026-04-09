@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المقالات والنصائح | Bella Vita Clinics</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <link rel="stylesheet" href="css/style.css?v=3.9">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .articles-banner {
+            padding: 120px 20px 60px;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%), 
+                        url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1200') center/cover no-repeat;
+            position: relative;
+        }
+        
+        .articles-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 0;
+        }
+        
+        .articles-banner > * { position: relative; z-index: 1; }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: #fff;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-ar);
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            border-color: var(--gold);
+        }
+
+        .article-card {
+            background: rgba(15, 15, 15, 0.6);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+
+        .article-img-wrapper {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .article-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .article-card:hover .article-img {
+            transform: scale(1.1);
+        }
+
+        .article-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .article-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-body h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--gold);
+            line-height: 1.4;
+        }
+
+        .article-body p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .article-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .article-date {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Reading Modal */
+        #article-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 60px 20px;
+            overflow-y: auto;
+        }
+
+        .modal-container {
+            background: #111;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 30px;
+            overflow: hidden;
+            animation: modalIn 0.5s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(50px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-header-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .modal-content-body {
+            padding: 50px;
+        }
+
+        .modal-content-body h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 20px;
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .modal-article-text {
+            color: #eee;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .close-modal-x {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 2001;
+            transition: var(--transition);
+        }
+        
+        .close-modal-x:hover { color: var(--gold); transform: scale(1.1); }
+    </style>
+</head>
+<body>
+    <!-- Gold Spinner Loader -->
+    <div id="premium-loader">
+        <div class="loader-spinner"></div>
+    </div>
+    <header>
+        <nav class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Bella Vita Logo" onerror="this.src='https://via.placeholder.com/150x50?text=Bella+Vita'">
+                </a>
+            </div>
+
+            <div class="nav-actions-mobile" style="display: none; align-items: center; gap: 15px; order: 2;">
+                <!-- Cart stays visible on mobile -->
+                <div class="nav-cart-item">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </div>
+                <button class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">خدماتنا</a></li>
+                <li><a href="doctors.html">الأطباء</a></li>
+                <li><a href="articles.html" class="active">المقالات</a></li>
+                <li><a href="offers.html">العروض</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a href="booking.html" class="btn-primary" style="padding: 8px 15px;">احجز موعداً</a></li>
+                <li id="auth-nav-item">
+                    <a href="login.html" style="font-size: 0.9rem; opacity: 0.8;"><i class="fas fa-user-circle"></i> دخول</a>
+                </li>
+                <!-- Desktop Cart -->
+                <li class="nav-cart-item desktop-only" style="display: flex; align-items: center; margin-right: 20px;">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="subpage-hero" id="articles-hero">
+            <div class="subpage-hero-content reveal">
+                <h1>نصائح ومقالات طبية</h1>
+                <p>اكتشفي أسرار الجمال والعناية بالبشرة مع خبراء بيلا فيتا</p>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+                <span class="scroll-text">اكتشف المقالات</span>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top: 0; border: none; background: transparent; box-shadow: none;">
+            <div class="search-section" style="margin: 0 auto 50px; max-width: 800px;">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="article-search" class="search-input" placeholder="ابحث في المقالات..." autocomplete="off">
+                    <div id="search-suggestions" class="search-suggestions-container"></div>
+                </div>
+            </div>
+
+            <div class="filter-container" id="category-filters">
+                <button class="filter-btn active" data-cat="all" onclick="setCategory('all')">الكل</button>
+                <!-- Categories loaded via JS -->
+            </div>
+
+            <div class="grid" id="articles-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px;">
+                <!-- Articles loaded dynamically -->
+                <p style="text-align: center; color: var(--gold); padding: 40px; width: 100%;">جاري تحميل المقالات...</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Article Modal -->
+    <div id="article-modal">
+        <span class="close-modal-x" onclick="closeArticleModal()">&times;</span>
+        <div class="modal-container">
+            <img src="" id="modal-img" class="modal-header-img">
+            <div class="modal-content-body">
+                <div class="modal-meta">
+                    <span id="modal-tag" style="color: var(--gold); font-weight: bold;"></span>
+                    <span id="modal-date"><i class="far fa-calendar-alt"></i> </span>
+                </div>
+                <h1 id="modal-title"></h1>
+                <div id="modal-text" class="modal-article-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 style="margin-bottom: 15px;">عيادات بيلا فيتا</h4>
+                <p>عيادات بيلا فيتا للتجميل والجلدية - أرقى الخدمات الطبية بأعلى معايير الجودة والرفاهية لضمان أفضل النتائج لعملائنا .</p>
+                <div id="footer-socials" style="margin-top: 15px;">
+                    <!-- Social icons loaded dynamically -->
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home" style="width: 20px;"></i> الرئيسية</a></li>
+                    <li><a href="services.html"><i class="fas fa-magic" style="width: 20px;"></i> خدماتنا</a></li>
+                    <li><a href="doctors.html"><i class="fas fa-user-md" style="width: 20px;"></i> الأطباء</a></li>
+                    <li><a href="offers.html"><i class="fas fa-percentage" style="width: 20px;"></i> العروض</a></li>
+                    <li><a href="booking.html"><i class="fas fa-calendar-check" style="width: 20px;"></i> احجز موعداً</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>روابط قانونية</h4>
+                <ul id="footer-legal-links">
+                    <!-- Legal links loaded dynamically -->
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>معلومات التواصل</h4>
+                <ul id="footer-contact-list">
+                    <!-- Contact info loaded dynamically -->
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2026 عيادات بيلا فيتا</p>
+            <p style="opacity: 0.6; font-size: 0.8rem;">عيادات بيلا فيتا للتجميل والجلدية - المنصورة ، مصر</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js?v=3"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js?v=1.1"></script>
+    <script>
+        // Failsafe to remove premium loader
+        function hideLoader() {
+            const loader = document.getElementById('premium-loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 600);
+            }
+        }
+    </script>
+    <script>
+        let allArticles = [];
+        let categories = [];
+        let currentCategory = 'all';
+
+        async function initPage() {
+            // Load Settings (Background)
+            const settings = await api.get('/settings');
+            if (settings && settings.articles_hero_bg) {
+                document.querySelector('.subpage-hero').style.background = `linear-gradient(to bottom, rgba(5, 5, 5, 0.7), rgba(5, 5, 5, 0.2), rgba(5, 5, 5, 0.9)), url('${settings.articles_hero_bg}') center/cover fixed`;
+            }
+
+            // Load Categories
+            const cats = await api.get('/article-categories');
+            if (cats) {
+                categories = cats;
+                const filterContainer = document.getElementById('category-filters');
+                filterContainer.innerHTML = '<button class="filter-btn active" data-cat="all" onclick="setCategory(\'all\')">الكل</button>' +
+                    cats.map(c => `<button class="filter-btn" data-cat="${c.id}" onclick="setCategory(${c.id})">${c.name}</button>`).join('');
+            }
+
+            await loadArticles();
+            if (typeof renderFooter === 'function') renderFooter(settings);
+            hideLoader();
+        }
+
+        async function loadArticles() {
+            const articles = await api.get('/articles');
+            const grid = document.getElementById('articles-grid');
+            
+            if (!articles) {
+                grid.innerHTML = '<p style="text-align: center; color: #ff4444; width: 100%;">فشل تحميل المقالات. يرجى المحاولة لاحقاً.</p>';
+                return;
+            }
+
+            allArticles = articles;
+            renderArticles(allArticles);
+        }
+
+        function renderArticles(list) {
+            const grid = document.getElementById('articles-grid');
+            if (list.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: #555; width: 100%; padding: 40px;">لا توجد مقالات تطابق بحثك حالياً.</p>';
+                return;
+            }
+
+            grid.innerHTML = list.map(art => `
+                <div class="article-card">
+                    <div class="article-img-wrapper">
+                        ${art.category_name ? `<span class="article-tag">${art.category_name}</span>` : ''}
+                        <img src="${art.image_url || 'https://via.placeholder.com/400x250?text=Article'}" class="article-img" alt="${art.title}">
+                    </div>
+                    <div class="article-body">
+                        <h3>${art.title}</h3>
+                        <p>${art.summary || art.content.substring(0, 120) + '...'}</p>
+                        <div class="article-footer">
+                            <span class="article-date"><i class="far fa-calendar-alt"></i> ${new Date(art.created_at).toLocaleDateString('ar-EG')}</span>
+                            <button onclick="openArticleModal(${art.id})" class="btn-primary" style="padding: 5px 15px; font-size: 0.85rem; border-radius: 50px; text-transform: none;">اقرأ المزيد</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setCategory(catId) {
+            currentCategory = catId;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const btnCat = btn.dataset.cat;
+                btn.classList.toggle('active', btnCat == catId);
+            });
+            handleFilter();
+        }
+
+        // Search & Suggestions Logic
+        const searchInput = document.getElementById('article-search');
+        const suggestionsBox = document.getElementById('search-suggestions');
+        let selectedSuggestionIndex = -1;
+
+        searchInput.addEventListener('input', (e) => {
+            handleFilter();
+            showSuggestions(e.target.value.toLowerCase());
+        });
+
+        searchInput.addEventListener('focus', () => {
+            showSuggestions(searchInput.value.toLowerCase());
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-wrapper')) {
+                suggestionsBox.classList.remove('show');
+            }
+        });
+
+        // Keyboard Navigation
+        searchInput.addEventListener('keydown', (e) => {
+            const items = suggestionsBox.querySelectorAll('.suggestion-item');
+            if (!suggestionsBox.classList.contains('show') || items.length === 0) return;
+
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                selectedSuggestionIndex = (selectedSuggestionIndex + 1) % items.length;
+                updateActiveSuggestion(items);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                selectedSuggestionIndex = (selectedSuggestionIndex - 1 + items.length) % items.length;
+                updateActiveSuggestion(items);
+            } else if (e.key === 'Enter' && selectedSuggestionIndex > -1) {
+                e.preventDefault();
+                items[selectedSuggestionIndex].click();
+            } else if (e.key === 'Escape') {
+                suggestionsBox.classList.remove('show');
+            }
+        });
+
+        function updateActiveSuggestion(items) {
+            items.forEach((item, idx) => {
+                item.classList.toggle('active', idx === selectedSuggestionIndex);
+                if (idx === selectedSuggestionIndex) {
+                    item.scrollIntoView({ block: 'nearest' });
+                }
+            });
+        }
+
+        function showSuggestions(term) {
+            selectedSuggestionIndex = -1;
+            const catNames = categories.map(c => c.name);
+            const titles = allArticles.map(a => a.title);
+            
+            let filtered = [];
+            
+            if (!term) {
+                filtered = categories.map(c => ({ text: c.name, type: 'category', icon: 'fas fa-th-large', id: c.id }));
+                if (filtered.length > 0) {
+                    renderSuggestions(filtered, 'أقسام المقالات');
+                } else {
+                    suggestionsBox.classList.remove('show');
+                }
+                return;
+            }
+
+            const matchedCats = categories.filter(c => c.name.toLowerCase().includes(term))
+                .map(c => ({ text: c.name, type: 'category', icon: 'fas fa-th-large', id: c.id }));
+            const matchedTitles = titles.filter(t => t.toLowerCase().includes(term))
+                .map(t => ({ text: t, type: 'article', icon: 'far fa-newspaper' }));
+
+            filtered = [...matchedCats, ...matchedTitles].slice(0, 8);
+
+            if (filtered.length > 0) {
+                renderSuggestions(filtered, 'اقتراحات القراءة', term);
+            } else {
+                suggestionsBox.classList.remove('show');
+            }
+        }
+
+        function renderSuggestions(suggestions, header, term = '') {
+            suggestionsBox.innerHTML = `
+                <div class="suggestion-header">${header}</div>
+                ${suggestions.map(s => {
+                    let displayText = s.text;
+                    if (term) {
+                        const regex = new RegExp(`(${term})`, 'gi');
+                        displayText = s.text.replace(regex, '<span class="suggestion-highlight">$1</span>');
+                    }
+                    return `
+                        <div class="suggestion-item" onclick="selectSuggestion('${s.text}', ${s.type === 'category' ? s.id : 'null'})">
+                            <i class="${s.icon}"></i>
+                            <span>${displayText}</span>
+                            ${s.type === 'category' ? '<span class="suggestion-category">قسم</span>' : ''}
+                        </div>
+                    `;
+                }).join('')}
+            `;
+            suggestionsBox.classList.add('show');
+        }
+
+        function selectSuggestion(text, catId) {
+            searchInput.value = text;
+            if (catId) {
+                setCategory(catId);
+            } else {
+                handleFilter();
+            }
+            suggestionsBox.classList.remove('show');
+        }
+
+        function handleFilter() {
+            const query = searchInput.value.toLowerCase();
+            const filtered = allArticles.filter(art => {
+                const matchesSearch = art.title.toLowerCase().includes(query) || (art.summary && art.summary.toLowerCase().includes(query));
+                const matchesCat = currentCategory === 'all' || art.category_id == currentCategory;
+                return matchesSearch && matchesCat;
+            });
+            renderArticles(filtered);
+        }
+
+        function openArticleModal(id) {
+            const art = allArticles.find(a => a.id === id);
+            if (!art) return;
+
+            const modal = document.getElementById('article-modal');
+            document.getElementById('modal-img').src = art.image_url || 'https://via.placeholder.com/800x400?text=Article';
+            document.getElementById('modal-title').innerText = art.title;
+            document.getElementById('modal-tag').innerText = art.category_name || '';
+            document.getElementById('modal-date').innerHTML = `<i class="far fa-calendar-alt"></i> ${new Date(art.created_at).toLocaleDateString('ar-EG')}`;
+            document.getElementById('modal-text').innerText = art.content;
+            
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            
+            // Esc to close
+            window.onkeydown = (e) => {
+                if (e.key === 'Escape') closeArticleModal();
+            };
+        }
+
+        function closeArticleModal() {
+            document.getElementById('article-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            window.onkeydown = null;
+        }
+
+        initPage();
+    </script>
+</body>
+</html>
+

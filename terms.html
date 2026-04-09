@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشروط والأحكام | Bella Vita Clinics</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <link rel="stylesheet" href="css/style.css?v=3.9">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background: #050505; color: #fff; line-height: 1.8; margin: 0; padding: 0; }
+        .page-bg-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background-image: url('assets/legal_bg.png'); background-size: cover; background-position: center; }
+        .page-bg-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.85) 100%); backdrop-filter: blur(5px); }
+        .legal-container { max-width: 900px; margin: 150px auto 40px; padding: 50px; background: rgba(20,20,20,0.4); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border: 1px solid rgba(212,175,55,0.2); border-radius: 40px; box-shadow: 0 25px 50px rgba(0,0,0,0.5); position: relative; z-index: 1; }
+        h1 { color: var(--gold); margin-bottom: 35px; text-align: center; font-size: 2.8rem; text-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+        h2 { color: var(--gold); margin-top: 45px; margin-bottom: 25px; font-size: 1.6rem; border-right: 4px solid var(--gold); padding-right: 20px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        p { color: rgba(255,255,255,0.9); margin-bottom: 25px; font-size: 1.1rem; line-height: 1.9; }
+        ul { margin-bottom: 30px; padding-right: 30px; list-style: circle; color: rgba(255,255,255,0.85); }
+        li { margin-bottom: 12px; font-size: 1.05rem; }
+        .last-updated { text-align: center; color: rgba(255,255,255,0.4); font-size: 0.9rem; margin-top: 60px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 25px; }
+        @media (max-width: 768px) { h1 { font-size: 2.2rem; } .legal-container { margin: 120px 15px 60px; padding: 30px 20px; } }
+    </style>
+</head>
+<body>
+    <div class="page-bg-container">
+        <div class="page-bg-overlay"></div>
+    </div>
+    <header>
+        <nav class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Bella Vita Logo" id="site-logo" onerror="this.src='https://via.placeholder.com/150x50?text=Bella+Vita'">
+                </a>
+            </div>
+            
+            <div class="nav-actions-mobile" style="display: none; align-items: center; gap: 15px; order: 2;">
+                <!-- Cart stays visible on mobile -->
+                <div class="nav-cart-item">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </div>
+                <button class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">خدماتنا</a></li>
+                <li><a href="doctors.html">الأطباء</a></li>
+                <li><a href="articles.html">المقالات</a></li>
+                <li><a href="offers.html">العروض</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a href="booking.html" class="btn-primary" style="padding: 8px 20px;">احجز موعداً</a></li>
+                <li id="auth-nav-item">
+                    <a href="login.html" style="font-size: 0.9rem; opacity: 0.8;"><i class="fas fa-user-circle"></i> دخول</a>
+                </li>
+                <!-- Desktop Cart -->
+                <li class="nav-cart-item desktop-only" style="display: flex; align-items: center; margin-right: 20px;">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="legal-container fade-in-up">
+        <h1>الشروط والأحكام</h1>
+        <p>مرحباً بكِ في <strong>بيلا فيتا (Bella Vita Clinics)</strong>. باستخدامك لهذا الموقع أو حجز أي من خدماتنا، فإنكِ توافقين على الالتزام بالشروط والأحكام التالية. يرجى قراءتها بعناية قبل المتابعة.</p>
+
+        <h2>1. شروط الاستخدام</h2>
+        <p>يتم توفير هذا الموقع لأغراض إعلامية ولتسهيل عمليات الحجز والشراء الإلكتروني. يلتزم المستخدم بتقديم بيانات صحيحة ودقيقة عند التسجيل أو الحجز.</p>
+
+        <h2>2. خدماتنا</h2>
+        <p>بيلا فيتا هي عيادة متخصصة في الخدمات الطبية والتجميلية. جميع الخدمات المقدمة تخضع لتقييم الطبيب المختص قبل البدء لضمان ملاءمتها للحالة الصحية للمريض.</p>
+
+        <h2>3. عمليات الشراء والحجز</h2>
+        <ul>
+            <li>يتم تأكيد الحجز الإلكتروني فور استكمال البيانات المباشرة.</li>
+            <li>في حالة شراء العروض الإلكترونية، يجب إبراز رقم العملية (Transaction ID) عند الحضور للعيادة.</li>
+            <li>الأسعار المعلنة قابلة للتغيير بناءً على تحديثات العروض الموسمية.</li>
+        </ul>
+
+        <h2>4. الدفع الإلكتروني</h2>
+        <p>يتم معالجة كافة المدفوعات من خلال بوابات دفع آمنة ومعتمدة (مثل Paymob). نحن لا نقوم بتخزين بيانات البطاقات الائتمانية على خوادمنا الخاصة.</p>
+
+        <h2>5. إخلاء المسؤولية</h2>
+        <p>المعلومات الطبية الموجودة على الموقع هي لأغراض تثقيفية فقط ولا تغني عن الاستشارة الطبية المباشرة مع الطبيب المختص في العيادة.</p>
+
+        <div class="last-updated">آخر تحديث: مارس 2026 |عيادات بيلا فيتا </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>عيادات بيلا فيتا</h4>
+                <p>عيادات بيلا فيتا للتجميل والجلدية - أرقى الخدمات الطبية بأعلى معايير الجودة والرفاهية لضمان أفضل النتائج لعملائنا .</p>
+                <div id="footer-socials" style="margin-top: 15px;">
+                    <!-- Social icons loaded dynamically -->
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home" style="width: 20px;"></i> الرئيسية</a></li>
+                    <li><a href="services.html"><i class="fas fa-magic" style="width: 20px;"></i> خدماتنا</a></li>
+                    <li><a href="doctors.html"><i class="fas fa-user-md" style="width: 20px;"></i> الأطباء</a></li>
+                    <li><a href="offers.html"><i class="fas fa-percentage" style="width: 20px;"></i> العروض</a></li>
+                    <li><a href="booking.html"><i class="fas fa-calendar-check" style="width: 20px;"></i> احجز موعداً</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>روابط قانونية</h4>
+                <ul id="footer-legal-links">
+                    <!-- Legal links loaded dynamically -->
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>معلومات التواصل</h4>
+                <ul id="footer-contact-list">
+                    <!-- Contact info loaded dynamically -->
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2026 عيادات بيلا فيتا</p>
+            <p style="opacity: 0.6; font-size: 0.8rem;">عيادات بيلا فيتا للتجميل والجلدية - المنصورة ، مصر</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js?v=3"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js?v=1.1"></script>
+    <script>
+        // Load Footer dynamically
+        api.get('/settings').then(s => { if(s && window.renderFooter) renderFooter(s); });
+    </script>
+</body>
+</html>

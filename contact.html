@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتصل بنا | Bella Vita Clinics</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <link rel="stylesheet" href="css/style.css?v=3.9">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f2d06b;
+            --card-bg: rgba(20, 20, 20, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: #050505;
+            color: #fff;
+            overflow-x: hidden;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* Full Page Background */
+        .page-bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            transition: background 1s ease-in-out;
+        }
+
+        .page-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6), rgba(0,0,0,0.9));
+        }
+
+        .contact-hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: transparent; /* Background is now global */
+        }
+
+        .contact-hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+        }
+
+        .contact-hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .main-wrapper {
+            max-width: 1200px;
+            margin: -80px auto 100px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .info-card h2 {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 40px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            color: var(--gold-light);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .info-text p, .info-text a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            display: block;
+        }
+
+        .form-card h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+
+        .form-card p {
+            color: #aaa;
+            margin-bottom: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--gold-light);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 15px 20px;
+            color: #fff;
+            outline: none;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        .btn-gold {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, var(--gold), #f2d06b);
+            border: none;
+            border-radius: 15px;
+            color: #000;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .branches-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 50px;
+        }
+
+        .maps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .map-wrapper {
+            border-radius: 30px;
+            overflow: hidden;
+            height: 400px;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            background: rgba(255,255,255,0.02);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-label {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            z-index: 5;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Success Overlay */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .success-content {
+            background: var(--card-bg);
+            border: 1px solid var(--gold);
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 500px;
+            animation: modalIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-content i {
+            font-size: 5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .success-content h3 {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .success-content p {
+            color: #ccc;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 992px) {
+            .contact-grid, .maps-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-hero-content h1 { font-size: 2.5rem; }
+            .main-wrapper { margin-top: -50px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="premium-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Full Page Background Container -->
+    <div class="page-bg-container" id="page-bg">
+        <div class="page-bg-overlay"></div>
+    </div>
+
+    <!-- Success Feedback Overlay -->
+    <div class="success-overlay" id="success-overlay">
+        <div class="success-content">
+            <i class="fas fa-check-circle"></i>
+            <h3>تم الإرسال بنجاح</h3>
+            <p>شكراً لتواصلكِ يا فندم. استفساركِ محل اهتمامنا وسنقوم بالرد عليكِ في أقرب وقت ممكن عبر الهاتف أو الواتساب.</p>
+            <button class="btn-gold" onclick="closeSuccess()">حسناً</button>
+        </div>
+    </div>
+
+    <header>
+        <nav class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Bella Vita Logo">
+                </a>
+            </div>
+
+            <div class="nav-actions-mobile" style="display: none; align-items: center; gap: 15px; order: 2;">
+                <!-- Cart stays visible on mobile -->
+                <div class="nav-cart-item">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </div>
+                <button class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">خدماتنا</a></li>
+                <li><a href="doctors.html">الأطباء</a></li>
+                <li><a href="articles.html">المقالات</a></li>
+                <li><a href="offers.html">العروض</a></li>
+                <li><a href="contact.html" class="active">اتصل بنا</a></li>
+                <li><a href="booking.html" class="btn-primary" style="padding: 8px 15px;">احجز موعداً</a></li>
+                <li id="auth-nav-item">
+                    <a href="login.html"><i class="fas fa-user-circle"></i> دخول</a>
+                </li>
+                <!-- Desktop Cart -->
+                <li class="nav-cart-item desktop-only" style="display: flex; align-items: center; margin-right: 20px;">
+                    <a href="checkout.html" style="position: relative; display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg viewBox="0 0 576 512" width="28" height="28" fill="#D4AF37" style="filter: drop-shadow(0 0 5px rgba(212,175,55,0.4));"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                        <span class="cart-count-badge">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="contact-hero">
+        <div class="contact-hero-content reveal">
+            <h1>أهلاً بكِ في بيلا فيتا</h1>
+            <p>نحن هنا لنعتني بجمالك ونسمع استفساراتك. فريقنا الطبي متاح دائماً للرد عليكِ بكل حب واحترافية.</p>
+        </div>
+    </div>
+
+    <main class="main-wrapper">
+        <div class="contact-grid">
+            <!-- Contact Info -->
+            <div class="glass-card info-card reveal">
+                <h2>تواصلِ معنا مباشرة</h2>
+                
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                    <div class="info-text">
+                        <h4>الهاتف</h4>
+                        <div id="contact-phone-list">
+                            <div class="skeleton-loader skeleton-text medium"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="info-text">
+                        <h4>واتساب</h4>
+                        <div id="contact-whatsapp-list">
+                            <div class="skeleton-loader skeleton-text short"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="info-text">
+                        <h4>البريد الإلكتروني</h4>
+                        <div id="contact-email-list">
+                            <div class="skeleton-loader skeleton-text medium"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="info-text">
+                        <h4>فروعنا</h4>
+                        <div id="contact-branches-list">
+                            <div class="skeleton-loader skeleton-text"></div>
+                            <div class="skeleton-loader skeleton-text short"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-item" style="margin-bottom: 0;">
+                    <div class="info-icon"><i class="fas fa-clock"></i></div>
+                    <div class="info-text">
+                        <h4>ساعات العمل</h4>
+                        <div id="contact-hours-list">
+                            <div class="skeleton-loader skeleton-text medium"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="glass-card form-card reveal" style="transition-delay: 0.2s">
+                <h2>أرسلي لنا رسالة</h2>
+                <p>سيسعدنا فريقنا الطبي بالرد على كافة استفساراتك في أسرع وقت.</p>
+                
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> الاسم الكريم</label>
+                        <input type="text" id="name" placeholder="أدخلي اسمك بالكامل" required>
+                    </div>
+                    
+                    <div class="contact-form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> رقم الموبايل</label>
+                            <input type="tel" id="phone" placeholder="01xxxxxxxxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> البريد الإلكتروني (اختياري)</label>
+                            <input type="email" id="email" placeholder="mail@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-comment-alt"></i> رسالتك أو استفسارك</label>
+                        <textarea id="message" rows="4" placeholder="اكتبي ما تودين معرفته هنا..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-gold" id="submit-btn"><i class="fas fa-paper-plane"></i> إرسال الاستفسار الآن</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Branches Maps -->
+        <div class="branches-section reveal">
+            <h2>فروعُنا</h2>
+            <div class="maps-grid" id="branches-maps-container">
+                <!-- Dynamically populated from JS -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 style="margin-bottom: 15px;">عيادات بيلا فيتا</h4>
+                <p>عيادات بيلا فيتا للتجميل والجلدية - أرقى الخدمات الطبية بأعلى معايير الجودة والرفاهية لضمان أفضل النتائج لعملائنا .</p>
+                <div id="footer-socials" style="margin-top: 15px;">
+                    <!-- Social icons loaded dynamically -->
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home" style="width: 20px;"></i> الرئيسية</a></li>
+                    <li><a href="services.html"><i class="fas fa-magic" style="width: 20px;"></i> خدماتنا</a></li>
+                    <li><a href="doctors.html"><i class="fas fa-user-md" style="width: 20px;"></i> الأطباء</a></li>
+                    <li><a href="offers.html"><i class="fas fa-percentage" style="width: 20px;"></i> العروض</a></li>
+                    <li><a href="booking.html"><i class="fas fa-calendar-check" style="width: 20px;"></i> احجز موعداً</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>روابط قانونية</h4>
+                <ul id="footer-legal-links">
+                    <!-- Legal links loaded dynamically -->
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>معلومات التواصل</h4>
+                <ul id="footer-contact-list">
+                    <!-- Contact info loaded dynamically -->
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2026 عيادات بيلا فيتا</p>
+            <p style="opacity: 0.6; font-size: 0.8rem;">عيادات بيلا فيتا للتجميل والجلدية - المنصورة ، مصر</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js?v=3"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js?v=1.1"></script>
+    <script>
+        // Failsafe to remove premium loader
+        function hideLoader() {
+            const loader = document.getElementById('premium-loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 600);
+            }
+        }
+
+        function closeSuccess() {
+            document.getElementById('success-overlay').style.display = 'none';
+        }
+
+        window.onload = async () => {
+            const settings = await api.get('/settings');
+            const branches = await api.get('/branches');
+
+            const defaultBg = 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=2070';
+
+            if (settings) {
+                // Update Page Background
+                const bgUrl = settings.contact_hero_bg || settings.contact_hero || defaultBg;
+                document.getElementById('page-bg').style.backgroundImage = `url('${bgUrl}')`;
+
+                // Render Footer
+                if (typeof renderFooter === 'function') await renderFooter(settings);
+                hideLoader();
+
+                // Render Info
+                document.getElementById('contact-phone-list').innerHTML = settings.phone ? settings.phone.split(',').map(p => `<a href="tel:${p.trim()}" style="direction: ltr; display: inline-block;">${p.trim()}</a>`).join('<br>') : '-';
+                document.getElementById('contact-whatsapp-list').innerHTML = settings.whatsapp ? `<a href="https://wa.me/${settings.whatsapp.replace(/\D/g,'')}" target="_blank">${settings.whatsapp}</a>` : '-';
+                document.getElementById('contact-email-list').innerHTML = settings.email ? `<a href="mailto:${settings.email}">${settings.email}</a>` : '-';
+                document.getElementById('contact-hours-list').innerHTML = (settings.work_hours || 'السبت - الخميس: 10ص - 10م').split('\n').join('<br>');
+
+                // Populate Branches List in Info Card
+                const branchesList = document.getElementById('contact-branches-list');
+                let branchesHtml = '';
+                
+                // Show Branches from Database
+                if (branches && branches.length > 0) {
+                    branchesHtml += branches.map(b => `
+                        <div style="margin-bottom: 12px;">
+                            <strong style="color: #fff; font-size: 0.95rem; display: block;">${b.name}</strong>
+                            <span style="font-size: 0.85rem; color: #ccc; line-height: 1.4;">${b.address}</span>
+                        </div>
+                    `).join('');
+                }
+                
+                // Also show Backup Addresses from Settings (Phase 2 sync)
+                if (settings.addresses) {
+                    const extraAddresses = settings.addresses.split('\n').filter(a => a.trim());
+                    if (extraAddresses.length > 0) {
+                        branchesHtml += extraAddresses.map(addr => `
+                            <div style="margin-bottom: 12px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 8px;">
+                                <span style="font-size: 0.85rem; color: #ccc; line-height: 1.4;">${addr}</span>
+                            </div>
+                        `).join('');
+                    }
+                }
+                
+                if (branchesList) {
+                    branchesList.innerHTML = branchesHtml || '-';
+                }
+            } else {
+                document.getElementById('page-bg').style.backgroundImage = `url('${defaultBg}')`;
+            }
+
+            if (branches && branches.length > 0) {
+                const container = document.getElementById('branches-maps-container');
+                container.innerHTML = ''; // Clear
+                
+                branches.forEach((branch, index) => {
+                    const wrapperId = `wrapper-branch-${branch.id}`;
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'map-wrapper';
+                    wrapper.id = wrapperId;
+                    wrapper.innerHTML = `<div class="map-label">${branch.name}</div><span style="color: #666;">جاري التحميل...</span>`;
+                    container.appendChild(wrapper);
+                    
+                    renderMap(wrapperId, branch.map_link);
+                });
+            }
+        };
+
+        function renderMap(wrapperId, link) {
+            const wrapper = document.getElementById(wrapperId);
+            if (!link) {
+                wrapper.innerHTML = `
+                    <div class="map-label">${wrapper.querySelector('.map-label').innerText}</div>
+                    <div style="text-align: center; padding: 20px; color: #888;">
+                        <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-bottom: 10px; opacity: 0.3;"></i><br>
+                        الخريطة غير متوفرة حالياً
+                    </div>`;
+                return;
+            }
+
+            let src = '';
+            let isEmbed = false;
+            if (link.includes('iframe')) {
+                const match = link.match(/src="([^"]+)"/);
+                src = match ? match[1] : '';
+                isEmbed = true;
+            } else if (link.includes('google.com/maps/embed') || link.includes('google.com/maps/v1')) {
+                src = link;
+                isEmbed = true;
+            }
+
+            const label = wrapper.querySelector('.map-label').innerText;
+
+            if (isEmbed && src) {
+                wrapper.innerHTML = `
+                    <div class="map-label">${label}</div>
+                    <iframe src="${src}" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                `;
+            } else {
+                // Fallback for standard links
+                wrapper.innerHTML = `
+                    <div class="map-label">${label}</div>
+                    <div style="text-align: center; padding: 40px; background: rgba(0,0,0,0.3); width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                        <i class="fas fa-map-marker-alt" style="font-size: 3.5rem; color: var(--gold); margin-bottom: 20px; opacity: 0.8;"></i>
+                        <p style="color: #ccc; margin-bottom: 20px; font-size: 0.95rem;">يمكنك عرض موقعنا مباشرة على خرائط جوجل</p>
+                        <a href="${link}" target="_blank" class="btn-gold" style="padding: 12px 25px; text-decoration: none; width: auto; font-size: 0.9rem;">
+                            <i class="fas fa-external-link-alt"></i> عرض الموقع على الخريطة
+                        </a>
+                    </div>
+                `;
+            }
+        }
+
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const data = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
+
+            try {
+                const res = await api.post('/messages', data);
+                if (res.success) {
+                    document.getElementById('success-overlay').style.display = 'flex';
+                    e.target.reset();
+                } else {
+                    alert('عذراً، حدث خطأ ما: ' + (res.error || 'يرجى المحاولة مرة أخرى.'));
+                }
+            } catch (err) {
+                alert('فشل الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال الاستفسار الآن';
+            }
+        });
+    </script>
+</body>
+</html>
